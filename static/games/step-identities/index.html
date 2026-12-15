@@ -39,6 +39,7 @@
   }
   .qhead .qnum { opacity: 0.75; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .qtitle { padding: 0.6rem 0.9rem 0; font-weight: 700; color: var(--navy); font-size: 0.95rem; display: flex; justify-content: space-between; gap: 1rem; }
+  .unitag { font-size: 0.7rem; font-weight: 600; color: #6a4c9c; border: 1px solid #6a4c9c; border-radius: 999px; padding: 0 0.45rem; margin-left: 0.4rem; vertical-align: 1px; }
   .boxdots { font-weight: normal; color: var(--muted); font-size: 0.78rem; white-space: nowrap; }
   .boxdots i { display: inline-block; width: 0.55rem; height: 0.55rem; border-radius: 50%; border: 1px solid var(--accent); margin-left: 2px; }
   .boxdots i.on { background: var(--accent); }
@@ -144,6 +145,7 @@
         <div class="chips" id="sec-chips"></div>
         <select id="sub-select" aria-label="Subsection"></select>
         <label><input type="checkbox" id="auto-only"> Auto-checked only</label>
+        <label title="Vector calculus, contour integrals, Fourier and Laplace transforms, Gamma function and more"><input type="checkbox" id="uni"> University-level</label>
         <select id="mode-select" aria-label="Mode">
           <option value="practice">Practice</option>
           <option value="sprint">3-minute sprint</option>
@@ -199,43 +201,43 @@
 1 ¦ Pythagorean identity ¦ \cos^2\theta = 1 - [?] ¦ \sin^2\theta ¦ e=sin(theta)^2; ban=cos
 2 ¦ Divide by cos² ¦ 1+\tan^2\theta = [?] ¦ \sec^2\theta ¦ e=sec(theta)^2; ban=tan
 2 ¦ Divide by sin² ¦ 1+\cot^2\theta = [?] ¦ \csc^2\theta ¦ e=csc(theta)^2; ban=cot
-3 ¦ Reciprocal functions ¦ \sec\theta = [?] ¦ \dfrac{1}{\cos\theta} ¦ e=1/cos(theta); ban=sec
-3 ¦ Reciprocal functions ¦ \csc\theta = [?] ¦ \dfrac{1}{\sin\theta} ¦ e=1/sin(theta); ban=csc
-3 ¦ Reciprocal functions ¦ \cot\theta = [?]\ \text{(in sin and cos)} ¦ \dfrac{\cos\theta}{\sin\theta} ¦ e=cos(theta)/sin(theta); ban=cot,tan
-4 ¦ Parity ¦ \sin(-x) = [?] ¦ -\sin x ¦ e=-sin(x); ban=sin-x
-4 ¦ Parity ¦ \cos(-x) = [?] ¦ \cos x ¦ e=cos(x); ban=cos-x
-4 ¦ Parity ¦ \tan(-x) = [?] ¦ -\tan x ¦ e=-tan(x); ban=tan-x
-5 ¦ Co-function ¦ \sin\left(\tfrac{\pi}{2}-x\right) = [?] ¦ \cos x ¦ e=cos(x); ban=pi
-5 ¦ Co-function ¦ \tan\left(\tfrac{\pi}{2}-x\right) = [?] ¦ \cot x ¦ e=cot(x); ban=pi
-5 ¦ Co-function ¦ \sec\left(\tfrac{\pi}{2}-x\right) = [?] ¦ \csc x ¦ e=csc(x); ban=pi
-6 ¦ Supplementary angles ¦ \sin(\pi-x) = [?] ¦ \sin x ¦ e=sin(x); ban=pi
-6 ¦ Supplementary angles ¦ \cos(\pi-x) = [?] ¦ -\cos x ¦ e=-cos(x); ban=pi
-6 ¦ Supplementary angles ¦ \tan(\pi-x) = [?] ¦ -\tan x ¦ e=-tan(x); ban=pi
-7 ¦ Shifts ¦ \sin(x+\pi) = [?] ¦ -\sin x ¦ e=-sin(x); ban=pi
-7 ¦ Shifts ¦ \cos\left(x+\tfrac{\pi}{2}\right) = [?] ¦ -\sin x ¦ e=-sin(x); ban=pi
-7 ¦ Shifts ¦ \sin\left(x+\tfrac{\pi}{2}\right) = [?] ¦ \cos x ¦ e=cos(x); ban=pi
-8 ¦ Periods ¦ \text{Period of } \tan x = [?] ¦ \pi ¦ e=pi
-8 ¦ Periods ¦ \text{Period of } \sec x = [?] ¦ 2\pi ¦ e=2pi
-8 ¦ Periods ¦ \text{Period of } \sin(kx) = [?] ¦ \dfrac{2\pi}{k} ¦ e=2pi/k
-9 ¦ Exact values ¦ \sin\tfrac{\pi}{6} = [?] ¦ \tfrac12 ¦ e=1/2; ban=sin,cos,tan,pi
-9 ¦ Exact values ¦ \sin\tfrac{\pi}{4} = [?] ¦ \tfrac{\sqrt2}{2} ¦ e=sqrt(2)/2; ban=sin,cos,tan,pi
-9 ¦ Exact values ¦ \sin\tfrac{\pi}{3} = [?] ¦ \tfrac{\sqrt3}{2} ¦ e=sqrt(3)/2; ban=sin,cos,tan,pi
-10 ¦ Exact values ¦ \sin 15^\circ = [?] ¦ \dfrac{\sqrt6-\sqrt2}{4} ¦ e=(sqrt(6)-sqrt(2))/4; ban=sin,cos,tan,pi
-10 ¦ Exact values ¦ \tan\tfrac{\pi}{12} = [?] ¦ 2-\sqrt3 ¦ e=2-sqrt(3); ban=sin,cos,tan,pi
-11 ¦ Exact values ¦ \cos 36^\circ = [?] ¦ \dfrac{1+\sqrt5}{4} = \dfrac{\varphi}{2} ¦ e=(1+sqrt(5))/4; ban=sin,cos,tan,pi
-11 ¦ Exact values ¦ \sin 18^\circ = [?] ¦ \dfrac{\sqrt5-1}{4} ¦ e=(sqrt(5)-1)/4; ban=sin,cos,tan,pi
-12 ¦ Sine rule ¦ \dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C} = [?] ¦ 2R,\ \text{where } R \text{ is the circumradius} ¦
-13 ¦ Cosine rule ¦ c^2 = [?] ¦ a^2+b^2-2ab\cos C ¦ e=a^2+b^2-2a b cos(C)
-14 ¦ Triangle area ¦ \text{Area, sides } a,b \text{ with included angle } C = [?] ¦ \tfrac12 ab\sin C ¦ e=a b sin(C)/2
-14 ¦ Heron's formula ¦ \text{Area} = [?]\quad (s=\tfrac{a+b+c}{2}) ¦ \sqrt{s(s-a)(s-b)(s-c)} ¦ e=sqrt(s(s-a)(s-b)(s-c)); v=s:5:6,a:1:2,b:1:2,c:1:2
-15 ¦ Tangent rule ¦ \dfrac{a-b}{a+b} = [?] ¦ \dfrac{\tan\frac{A-B}{2}}{\tan\frac{A+B}{2}} ¦
+~3 ¦ Reciprocal functions ¦ \sec\theta = [?] ¦ \dfrac{1}{\cos\theta} ¦ e=1/cos(theta); ban=sec
+~3 ¦ Reciprocal functions ¦ \csc\theta = [?] ¦ \dfrac{1}{\sin\theta} ¦ e=1/sin(theta); ban=csc
+~3 ¦ Reciprocal functions ¦ \cot\theta = [?]\ \text{(in sin and cos)} ¦ \dfrac{\cos\theta}{\sin\theta} ¦ e=cos(theta)/sin(theta); ban=cot,tan
+~4 ¦ Parity ¦ \sin(-x) = [?] ¦ -\sin x ¦ e=-sin(x); ban=sin-x
+~4 ¦ Parity ¦ \cos(-x) = [?] ¦ \cos x ¦ e=cos(x); ban=cos-x
+~4 ¦ Parity ¦ \tan(-x) = [?] ¦ -\tan x ¦ e=-tan(x); ban=tan-x
+~5 ¦ Co-function ¦ \sin\left(\tfrac{\pi}{2}-x\right) = [?] ¦ \cos x ¦ e=cos(x); ban=pi
+~5 ¦ Co-function ¦ \tan\left(\tfrac{\pi}{2}-x\right) = [?] ¦ \cot x ¦ e=cot(x); ban=pi
+~5 ¦ Co-function ¦ \sec\left(\tfrac{\pi}{2}-x\right) = [?] ¦ \csc x ¦ e=csc(x); ban=pi
+~6 ¦ Supplementary angles ¦ \sin(\pi-x) = [?] ¦ \sin x ¦ e=sin(x); ban=pi
+~6 ¦ Supplementary angles ¦ \cos(\pi-x) = [?] ¦ -\cos x ¦ e=-cos(x); ban=pi
+~6 ¦ Supplementary angles ¦ \tan(\pi-x) = [?] ¦ -\tan x ¦ e=-tan(x); ban=pi
+~7 ¦ Shifts ¦ \sin(x+\pi) = [?] ¦ -\sin x ¦ e=-sin(x); ban=pi
+~7 ¦ Shifts ¦ \cos\left(x+\tfrac{\pi}{2}\right) = [?] ¦ -\sin x ¦ e=-sin(x); ban=pi
+~7 ¦ Shifts ¦ \sin\left(x+\tfrac{\pi}{2}\right) = [?] ¦ \cos x ¦ e=cos(x); ban=pi
+~8 ¦ Periods ¦ \text{Period of } \tan x = [?] ¦ \pi ¦ e=pi
+~8 ¦ Periods ¦ \text{Period of } \sec x = [?] ¦ 2\pi ¦ e=2pi
+~8 ¦ Periods ¦ \text{Period of } \sin(kx) = [?] ¦ \dfrac{2\pi}{k} ¦ e=2pi/k
+~9 ¦ Exact values ¦ \sin\tfrac{\pi}{6} = [?] ¦ \tfrac12 ¦ e=1/2; ban=sin,cos,tan,pi
+~9 ¦ Exact values ¦ \sin\tfrac{\pi}{4} = [?] ¦ \tfrac{\sqrt2}{2} ¦ e=sqrt(2)/2; ban=sin,cos,tan,pi
+~9 ¦ Exact values ¦ \sin\tfrac{\pi}{3} = [?] ¦ \tfrac{\sqrt3}{2} ¦ e=sqrt(3)/2; ban=sin,cos,tan,pi
+~10 ¦ Exact values ¦ \sin 15^\circ = [?] ¦ \dfrac{\sqrt6-\sqrt2}{4} ¦ e=(sqrt(6)-sqrt(2))/4; ban=sin,cos,tan,pi
+~10 ¦ Exact values ¦ \tan\tfrac{\pi}{12} = [?] ¦ 2-\sqrt3 ¦ e=2-sqrt(3); ban=sin,cos,tan,pi
+~11 ¦ Exact values ¦ \cos 36^\circ = [?] ¦ \dfrac{1+\sqrt5}{4} = \dfrac{\varphi}{2} ¦ e=(1+sqrt(5))/4; ban=sin,cos,tan,pi
+~11 ¦ Exact values ¦ \sin 18^\circ = [?] ¦ \dfrac{\sqrt5-1}{4} ¦ e=(sqrt(5)-1)/4; ban=sin,cos,tan,pi
+~12 ¦ Sine rule ¦ \dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C} = [?] ¦ 2R,\ \text{where } R \text{ is the circumradius} ¦
+~13 ¦ Cosine rule ¦ c^2 = [?] ¦ a^2+b^2-2ab\cos C ¦ e=a^2+b^2-2a b cos(C)
+~14 ¦ Triangle area ¦ \text{Area, sides } a,b \text{ with included angle } C = [?] ¦ \tfrac12 ab\sin C ¦ e=a b sin(C)/2
+~14 ¦ Heron's formula ¦ \text{Area} = [?]\quad (s=\tfrac{a+b+c}{2}) ¦ \sqrt{s(s-a)(s-b)(s-c)} ¦ e=sqrt(s(s-a)(s-b)(s-c)); v=s:5:6,a:1:2,b:1:2,c:1:2
+~15 ¦ Tangent rule ¦ \dfrac{a-b}{a+b} = [?] ¦ \dfrac{\tan\frac{A-B}{2}}{\tan\frac{A+B}{2}} ¦
 16 ¦ Small angles ¦ \cos x \approx [?] \quad (x \text{ small}) ¦ 1-\dfrac{x^2}{2} ¦ e=1-x^2/2; ban=cos
-16 ¦ Small angles ¦ \sin x \approx [?],\quad \tan x \approx\ ? ¦ x,\quad x ¦ e=x; ban=sin,tan
-17 ¦ Limits ¦ \displaystyle\lim_{x\to0}\frac{\sin x}{x} = [?] ¦ 1 ¦ e=1
+~16 ¦ Small angles ¦ \sin x \approx [?],\quad \tan x \approx\ ? ¦ x,\quad x ¦ e=x; ban=sin,tan
+~17 ¦ Limits ¦ \displaystyle\lim_{x\to0}\frac{\sin x}{x} = [?] ¦ 1 ¦ e=1
 17 ¦ Limits ¦ \displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2} = [?] ¦ \tfrac12 ¦ e=1/2
 17 ¦ Limits ¦ \displaystyle\lim_{x\to0}\frac{\tan x-x}{x^3} = [?] ¦ \tfrac13 ¦ e=1/3
-18 ¦ In terms of t = tan θ ¦ t=\tan\theta:\quad \sin^2\theta = [?] ¦ \dfrac{t^2}{1+t^2} ¦ e=t^2/(1+t^2)
-18 ¦ In terms of t = tan θ ¦ t=\tan\theta:\quad \cos^2\theta = [?] ¦ \dfrac{1}{1+t^2} ¦ e=1/(1+t^2)
+~18 ¦ In terms of t = tan θ ¦ t=\tan\theta:\quad \sin^2\theta = [?] ¦ \dfrac{t^2}{1+t^2} ¦ e=t^2/(1+t^2)
+~18 ¦ In terms of t = tan θ ¦ t=\tan\theta:\quad \cos^2\theta = [?] ¦ \dfrac{1}{1+t^2} ¦ e=1/(1+t^2)
 # Trigonometry | 1.2 Compound Angle
 19 ¦ Compound angle ¦ \sin(A+B) = [?] ¦ \sin A\cos B+\cos A\sin B ¦ e=sin(A)cos(B)+cos(A)sin(B); ban=sinA+B
 19 ¦ Compound angle ¦ \sin(A-B) = [?] ¦ \sin A\cos B-\cos A\sin B ¦ e=sin(A)cos(B)-cos(A)sin(B); ban=sinA-B
@@ -254,8 +256,8 @@
 26 ¦ Triple angle ¦ \tan 3x = [?] ¦ \dfrac{3\tan x-\tan^3x}{1-3\tan^2x} ¦ e=(3tan(x)-tan(x)^3)/(1-3tan(x)^2); v=x:0.05:0.45; ban=tan3x,sin,cos
 27 ¦ Cube reduction ¦ \sin^3x = [?] ¦ \dfrac{3\sin x-\sin 3x}{4} ¦ e=(3sin(x)-sin(3x))/4; ban=sin^3,sinx^3,cos
 27 ¦ Cube reduction ¦ \cos^3x = [?] ¦ \dfrac{3\cos x+\cos 3x}{4} ¦ e=(3cos(x)+cos(3x))/4; ban=cos^3,cosx^3,sin
-28 ¦ Quadruple angle ¦ \cos 4x = [?]\ \text{(only cos)} ¦ 8\cos^4x-8\cos^2x+1 ¦ e=8cos(x)^4-8cos(x)^2+1; ban=cos4x,sin
-28 ¦ Quadruple angle ¦ \sin 4x = [?] ¦ 4\sin x\cos x\,(1-2\sin^2x) ¦ e=4sin(x)cos(x)(1-2sin(x)^2); ban=sin4x,sin2x,cos2x
+~28 ¦ Quadruple angle ¦ \cos 4x = [?]\ \text{(only cos)} ¦ 8\cos^4x-8\cos^2x+1 ¦ e=8cos(x)^4-8cos(x)^2+1; ban=cos4x,sin
+~28 ¦ Quadruple angle ¦ \sin 4x = [?] ¦ 4\sin x\cos x\,(1-2\sin^2x) ¦ e=4sin(x)cos(x)(1-2sin(x)^2); ban=sin4x,sin2x,cos2x
 29 ¦ Half angle ¦ \sin\dfrac{x}{2} = \pm[?] ¦ \sqrt{\dfrac{1-\cos x}{2}} ¦ e=sqrt((1-cos(x))/2); v=x:0.2:2.8; ban==sinx/2
 29 ¦ Half angle ¦ \cos\dfrac{x}{2} = \pm[?] ¦ \sqrt{\dfrac{1+\cos x}{2}} ¦ e=sqrt((1+cos(x))/2); v=x:0.2:2.8; ban==cosx/2
 30 ¦ Half angle (no ±) ¦ \tan\dfrac{x}{2} = [?] ¦ \dfrac{\sin x}{1+\cos x} = \dfrac{1-\cos x}{\sin x} ¦ e=sin(x)/(1+cos(x)); v=x:0.2:2.8; ban=tanx/2
@@ -264,13 +266,13 @@
 31 ¦ Weierstrass substitution ¦ t=\tan\tfrac{x}{2}:\quad \dfrac{dx}{dt} = [?] ¦ \dfrac{2}{1+t^2} ¦ e=2/(1+t^2)
 32 ¦ Product of sum and difference ¦ \sin(A+B)\sin(A-B) = [?] ¦ \sin^2A-\sin^2B ¦ e=sin(A)^2-sin(B)^2; ban=A+B,A-B
 32 ¦ Product of sum and difference ¦ \cos(A+B)\cos(A-B) = [?] ¦ \cos^2A-\sin^2B ¦ e=cos(A)^2-sin(B)^2; ban=A+B,A-B
-33 ¦ Sum of tangents ¦ \tan A+\tan B = [?] ¦ \dfrac{\sin(A+B)}{\cos A\cos B} ¦ e=sin(A+B)/(cos(A)cos(B)); ban=tan
+~33 ¦ Sum of tangents ¦ \tan A+\tan B = [?] ¦ \dfrac{\sin(A+B)}{\cos A\cos B} ¦ e=sin(A+B)/(cos(A)cos(B)); ban=tan
 34 ¦ If A + B + C = π ¦ A+B+C=\pi:\quad \tan A+\tan B+\tan C = [?] ¦ \tan A\tan B\tan C ¦
 35 ¦ If A + B + C = π ¦ A+B+C=\pi:\quad \sin 2A+\sin 2B+\sin 2C = [?],\quad \cos^2A+\cos^2B+\cos^2C=\ ? ¦ 4\sin A\sin B\sin C,\quad 1-2\cos A\cos B\cos C ¦
 36 ¦ Cotangent identities ¦ \cot x-\tan x = [?] ¦ 2\cot 2x ¦ e=2cot(2x); v=x:0.1:0.7; ban=tan,cotx
 36 ¦ Cotangent identities ¦ \cot x-\cot 2x = [?] ¦ \csc 2x ¦ e=csc(2x); v=x:0.1:0.7; ban=cot
-37 ¦ sin x + cos x ¦ \sin x+\cos x = [?] ¦ \sqrt2\,\sin\left(x+\tfrac{\pi}{4}\right) ¦ e=sqrt(2)sin(x+pi/4); ban=sinx+cosx,cosx+sinx
-37 ¦ sin x + cos x ¦ (\sin x+\cos x)^2 = [?] ¦ 1+\sin 2x ¦ e=1+sin(2x); ban=cos
+~37 ¦ sin x + cos x ¦ \sin x+\cos x = [?] ¦ \sqrt2\,\sin\left(x+\tfrac{\pi}{4}\right) ¦ e=sqrt(2)sin(x+pi/4); ban=sinx+cosx,cosx+sinx
+~37 ¦ sin x + cos x ¦ (\sin x+\cos x)^2 = [?] ¦ 1+\sin 2x ¦ e=1+sin(2x); ban=cos
 # Trigonometry | 1.3 Product Sum
 38 ¦ Product to sum ¦ \sin A\cos B = [?] ¦ \tfrac12\left[\sin(A+B)+\sin(A-B)\right] ¦ e=(sin(A+B)+sin(A-B))/2; ban=sinAcosB,cosBsinA
 39 ¦ Product to sum ¦ \cos A\cos B = [?] ¦ \tfrac12\left[\cos(A-B)+\cos(A+B)\right] ¦ e=(cos(A-B)+cos(A+B))/2; ban=cosAcosB,cosBcosA
@@ -284,11 +286,11 @@
 43 ¦ Chebyshev polynomials ¦ \cos 2x = T_2(\cos x):\quad T_2(y) = [?] ¦ 2y^2-1 ¦ e=2y^2-1
 43 ¦ Chebyshev polynomials ¦ \cos 3x = T_3(\cos x):\quad T_3(y) = [?] ¦ 4y^3-3y ¦ e=4y^3-3y
 43 ¦ Chebyshev recurrence ¦ T_{n+1}(y) = [?] ¦ 2yT_n(y)-T_{n-1}(y) ¦
-44 ¦ Second-kind Chebyshev ¦ \dfrac{\sin 3x}{\sin x} = U_2(\cos x):\quad U_2(y) = [?] ¦ 4y^2-1 ¦ e=4y^2-1
+~44 ¦ Second-kind Chebyshev ¦ \dfrac{\sin 3x}{\sin x} = U_2(\cos x):\quad U_2(y) = [?] ¦ 4y^2-1 ¦ e=4y^2-1
 45 ¦ Telescoping product ¦ \cos x\cos 2x\cos 4x\cdots\cos 2^{n-1}x = [?] ¦ \dfrac{\sin 2^n x}{2^n\sin x} ¦ e=sin(2^n x)/(2^n sin(x)); v=n:i1:5,x:0.1:0.4
-46 ¦ Product of sines ¦ \displaystyle\prod_{k=1}^{n-1}\sin\frac{k\pi}{n} = [?] ¦ \dfrac{n}{2^{n-1}} ¦ e=n/2^(n-1); v=n:i2:9
-47 ¦ Sum of csc² ¦ \displaystyle\sum_{k=1}^{n-1}\csc^2\frac{k\pi}{n} = [?] ¦ \dfrac{n^2-1}{3} ¦ e=(n^2-1)/3; v=n:i2:9
-48 ¦ Triple product ¦ \sin x\,\sin\left(\tfrac{\pi}{3}-x\right)\sin\left(\tfrac{\pi}{3}+x\right) = [?] ¦ \tfrac14\sin 3x ¦ e=sin(3x)/4; ban=pi
+~46 ¦ Product of sines ¦ \displaystyle\prod_{k=1}^{n-1}\sin\frac{k\pi}{n} = [?] ¦ \dfrac{n}{2^{n-1}} ¦ e=n/2^(n-1); v=n:i2:9
+~47 ¦ Sum of csc² ¦ \displaystyle\sum_{k=1}^{n-1}\csc^2\frac{k\pi}{n} = [?] ¦ \dfrac{n^2-1}{3} ¦ e=(n^2-1)/3; v=n:i2:9
+~48 ¦ Triple product ¦ \sin x\,\sin\left(\tfrac{\pi}{3}-x\right)\sin\left(\tfrac{\pi}{3}+x\right) = [?] ¦ \tfrac14\sin 3x ¦ e=sin(3x)/4; ban=pi
 # Trigonometry | 1.4 Hyperbolic
 49 ¦ Definitions ¦ \sinh x = [?] ¦ \dfrac{e^x-e^{-x}}{2} ¦ e=(e^x-e^(-x))/2; ban=sinh,cosh,tanh
 49 ¦ Definitions ¦ \cosh x = [?] ¦ \dfrac{e^x+e^{-x}}{2} ¦ e=(e^x+e^(-x))/2; ban=sinh,cosh,tanh
@@ -302,14 +304,14 @@
 53 ¦ Double ¦ \sinh 2x = [?] ¦ 2\sinh x\cosh x ¦ e=2sinh(x)cosh(x); ban=sinh2x
 53 ¦ Double ¦ \cosh 2x = [?]\ \text{(only cosh)} ¦ 2\cosh^2x-1 ¦ e=2cosh(x)^2-1; ban=cosh2x,sinh
 53 ¦ Double ¦ \cosh 2x = [?]\ \text{(only sinh)} ¦ 1+2\sinh^2x ¦ e=1+2sinh(x)^2; ban=cosh
-54 ¦ Compound ¦ \tanh(a+b) = [?] ¦ \dfrac{\tanh a+\tanh b}{1+\tanh a\tanh b} ¦ e=(tanh(a)+tanh(b))/(1+tanh(a)tanh(b)); v=a:0.2:1.2,b:0.2:1.2; ban=tanha+b,sinh,cosh
+~54 ¦ Compound ¦ \tanh(a+b) = [?] ¦ \dfrac{\tanh a+\tanh b}{1+\tanh a\tanh b} ¦ e=(tanh(a)+tanh(b))/(1+tanh(a)tanh(b)); v=a:0.2:1.2,b:0.2:1.2; ban=tanha+b,sinh,cosh
 55 ¦ Links with trig ¦ \cos(ix) = [?],\quad \sin(ix) = \ ?,\quad \cosh(ix)=\ ? ¦ \cosh x,\quad i\sinh x,\quad \cos x ¦
 56 ¦ Inverse hyperbolic ¦ \operatorname{arsinh}x = [?] ¦ \ln\left(x+\sqrt{x^2+1}\right) ¦ e=ln(x+sqrt(x^2+1)); ban=arsinh,sinh
 57 ¦ Inverse hyperbolic ¦ \operatorname{arcosh}x = [?]\quad (x\ge1) ¦ \ln\left(x+\sqrt{x^2-1}\right) ¦ e=ln(x+sqrt(x^2-1)); v=x:1.2:3; ban=arcosh,cosh
 57 ¦ Inverse hyperbolic ¦ \operatorname{artanh}x = [?]\quad (|x|<1) ¦ \tfrac12\ln\dfrac{1+x}{1-x} ¦ e=ln((1+x)/(1-x))/2; v=x:-0.8:0.8; ban=artanh,tanh
-58 ¦ Hyperbolic de Moivre ¦ (\cosh x+\sinh x)^n = [?] ¦ \cosh nx+\sinh nx\ (=e^{nx}) ¦ e=cosh(n x)+sinh(n x); v=n:i2:6,x:0.1:0.8; ban=coshx+sinhx^
-59 ¦ Gudermannian ¦ \operatorname{gd}x = [?] ¦ \arctan(\sinh x) = 2\arctan\left(\tanh\tfrac{x}{2}\right),\quad \sec(\operatorname{gd}x)=\cosh x ¦
-60 ¦ Series ¦ \sinh x = [?],\quad \cosh x = \ ?\ \text{(series)} ¦ \sum\dfrac{x^{2n+1}}{(2n+1)!},\quad \sum\dfrac{x^{2n}}{(2n)!} ¦
+~58 ¦ Hyperbolic de Moivre ¦ (\cosh x+\sinh x)^n = [?] ¦ \cosh nx+\sinh nx\ (=e^{nx}) ¦ e=cosh(n x)+sinh(n x); v=n:i2:6,x:0.1:0.8; ban=coshx+sinhx^
+~59 ¦ Gudermannian ¦ \operatorname{gd}x = [?] ¦ \arctan(\sinh x) = 2\arctan\left(\tanh\tfrac{x}{2}\right),\quad \sec(\operatorname{gd}x)=\cosh x ¦
+~60 ¦ Series ¦ \sinh x = [?],\quad \cosh x = \ ?\ \text{(series)} ¦ \sum\dfrac{x^{2n+1}}{(2n+1)!},\quad \sum\dfrac{x^{2n}}{(2n)!} ¦
 # Trigonometry | 1.5 Complex Euler
 61 ¦ Euler's formula ¦ e^{i\theta} = [?] ¦ \cos\theta+i\sin\theta;\quad e^{i\pi}+1=0 ¦
 62 ¦ Exponential forms ¦ \cos\theta = [?],\quad \sin\theta = \ ? ¦ \dfrac{e^{i\theta}+e^{-i\theta}}{2},\quad \dfrac{e^{i\theta}-e^{-i\theta}}{2i} ¦
@@ -317,47 +319,47 @@
 64 ¦ Powers of cosine ¦ \cos^n x = [?]\ \text{(sum of cosines)} ¦ \dfrac{1}{2^n}\sum_{k=0}^{n}\binom{n}{k}\cos\big((n-2k)x\big) ¦
 65 ¦ Roots of unity ¦ \omega^k=e^{2\pi ik/n}:\quad \sum_{k=0}^{n-1}\omega^k = [?],\quad \prod_{k=0}^{n-1}(z-\omega^k)=\ ? ¦ 0\ (n>1),\quad z^n-1 ¦
 66 ¦ Cosine sum ¦ \displaystyle\sum_{k=0}^{n-1}\cos(a+kd) = [?] ¦ \dfrac{\sin(nd/2)}{\sin(d/2)}\cos\left(a+\dfrac{(n-1)d}{2}\right) ¦ e=sin(n d/2)/sin(d/2)*cos(a+(n-1)d/2); v=n:i2:7,a:0.1:1,d:0.2:1
-67 ¦ Dirichlet kernel ¦ \tfrac12+\displaystyle\sum_{k=1}^{n}\cos kx = [?] ¦ \dfrac{\sin\left((n+\frac12)x\right)}{2\sin(x/2)} ¦ e=sin((n+1/2)x)/(2sin(x/2)); v=n:i1:7,x:0.2:2
-68 ¦ Complex sine ¦ |\sin(x+iy)|^2 = [?] ¦ \sin^2x+\sinh^2y ¦ e=sin(x)^2+sinh(y)^2
-68 ¦ Complex sine ¦ \sin(x+iy) = [?] ¦ \sin x\cosh y+i\cos x\sinh y ¦
-69 ¦ Principal logarithm ¦ i^i = [?] ¦ e^{-\pi/2}\quad(\operatorname{Log}z=\ln|z|+i\operatorname{Arg}z) ¦ e=e^(-pi/2)
-70 ¦ Complex arctan ¦ \arctan z = [?] ¦ \dfrac{1}{2i}\ln\dfrac{1+iz}{1-iz} ¦
+^67 ¦ Dirichlet kernel ¦ \tfrac12+\displaystyle\sum_{k=1}^{n}\cos kx = [?] ¦ \dfrac{\sin\left((n+\frac12)x\right)}{2\sin(x/2)} ¦ e=sin((n+1/2)x)/(2sin(x/2)); v=n:i1:7,x:0.2:2
+^68 ¦ Complex sine ¦ |\sin(x+iy)|^2 = [?] ¦ \sin^2x+\sinh^2y ¦ e=sin(x)^2+sinh(y)^2
+^68 ¦ Complex sine ¦ \sin(x+iy) = [?] ¦ \sin x\cosh y+i\cos x\sinh y ¦
+^69 ¦ Principal logarithm ¦ i^i = [?] ¦ e^{-\pi/2}\quad(\operatorname{Log}z=\ln|z|+i\operatorname{Arg}z) ¦ e=e^(-pi/2)
+^70 ¦ Complex arctan ¦ \arctan z = [?] ¦ \dfrac{1}{2i}\ln\dfrac{1+iz}{1-iz} ¦
 # Trigonometry | 1.6 Inverse Trig
 71 ¦ Principal ranges ¦ \text{Ranges of } \arcsin,\ \arccos,\ \arctan ¦ [-\tfrac{\pi}{2},\tfrac{\pi}{2}],\quad [0,\pi],\quad (-\tfrac{\pi}{2},\tfrac{\pi}{2}) ¦
 72 ¦ Complementary ¦ \arcsin x+\arccos x = [?] ¦ \dfrac{\pi}{2} ¦ e=pi/2; ban=arc
 72 ¦ Complementary ¦ \arctan x+\arctan\dfrac1x = [?]\quad (x>0) ¦ \dfrac{\pi}{2} ¦ e=pi/2; ban=arc
 73 ¦ Arctan addition ¦ \arctan a+\arctan b = [?]\quad (ab<1) ¦ \arctan\dfrac{a+b}{1-ab} ¦ e=arctan((a+b)/(1-a b)); v=a:0.1:0.7,b:0.1:0.7; ban=arctana+arctanb,arctanb+arctana
-74 ¦ Machin's formula ¦ \dfrac{\pi}{4} = 4\arctan\dfrac15 - [?] ¦ \arctan\dfrac{1}{239} ¦ e=arctan(1/239); ban=pi
-75 ¦ Arctan sum ¦ \arctan1+\arctan2+\arctan3 = [?] ¦ \pi ¦ e=pi; ban=arc
+~74 ¦ Machin's formula ¦ \dfrac{\pi}{4} = 4\arctan\dfrac15 - [?] ¦ \arctan\dfrac{1}{239} ¦ e=arctan(1/239); ban=pi
+~75 ¦ Arctan sum ¦ \arctan1+\arctan2+\arctan3 = [?] ¦ \pi ¦ e=pi; ban=arc
 76 ¦ Compositions ¦ \cos(\arcsin x) = [?] ¦ \sqrt{1-x^2} ¦ e=sqrt(1-x^2); v=x:0.1:0.9; ban=arc
-76 ¦ Compositions ¦ \tan(\arcsin x) = [?] ¦ \dfrac{x}{\sqrt{1-x^2}} ¦ e=x/sqrt(1-x^2); v=x:0.1:0.9; ban=arc
+~76 ¦ Compositions ¦ \tan(\arcsin x) = [?] ¦ \dfrac{x}{\sqrt{1-x^2}} ¦ e=x/sqrt(1-x^2); v=x:0.1:0.9; ban=arc
 76 ¦ Compositions ¦ \cos(\arctan x) = [?] ¦ \dfrac{1}{\sqrt{1+x^2}} ¦ e=1/sqrt(1+x^2); ban=arc
-77 ¦ Parity of inverses ¦ \arcsin(-x) = [?] ¦ -\arcsin x ¦ e=-arcsin(x); v=x:0.1:0.9; ban=arcsin-x
-77 ¦ Parity of inverses ¦ \arccos(-x) = [?] ¦ \pi-\arccos x ¦ e=pi-arccos(x); v=x:0.1:0.9; ban=arccos-x
-78 ¦ Double arctan ¦ 2\arctan x = \arcsin\big([?]\big)\quad (|x|\le1) ¦ \dfrac{2x}{1+x^2} ¦ e=2x/(1+x^2); v=x:0.1:0.9; ban=arc,tan,sin
-78 ¦ Double arctan ¦ 2\arctan x = \arccos\big([?]\big)\quad (x\ge0) ¦ \dfrac{1-x^2}{1+x^2} ¦ e=(1-x^2)/(1+x^2); v=x:0.1:0.9; ban=arc,tan,cos
-79 ¦ Compositions ¦ \sin(\arccos x) = [?] ¦ \sqrt{1-x^2} ¦ e=sqrt(1-x^2); v=x:0.1:0.9; ban=arc
-79 ¦ Arcsin as arctan ¦ \arcsin x = \arctan\big([?]\big) ¦ \dfrac{x}{\sqrt{1-x^2}} ¦ e=x/sqrt(1-x^2); v=x:0.1:0.9; ban=arc,sin,tan
+~77 ¦ Parity of inverses ¦ \arcsin(-x) = [?] ¦ -\arcsin x ¦ e=-arcsin(x); v=x:0.1:0.9; ban=arcsin-x
+~77 ¦ Parity of inverses ¦ \arccos(-x) = [?] ¦ \pi-\arccos x ¦ e=pi-arccos(x); v=x:0.1:0.9; ban=arccos-x
+~78 ¦ Double arctan ¦ 2\arctan x = \arcsin\big([?]\big)\quad (|x|\le1) ¦ \dfrac{2x}{1+x^2} ¦ e=2x/(1+x^2); v=x:0.1:0.9; ban=arc,tan,sin
+~78 ¦ Double arctan ¦ 2\arctan x = \arccos\big([?]\big)\quad (x\ge0) ¦ \dfrac{1-x^2}{1+x^2} ¦ e=(1-x^2)/(1+x^2); v=x:0.1:0.9; ban=arc,tan,cos
+~79 ¦ Compositions ¦ \sin(\arccos x) = [?] ¦ \sqrt{1-x^2} ¦ e=sqrt(1-x^2); v=x:0.1:0.9; ban=arc
+~79 ¦ Arcsin as arctan ¦ \arcsin x = \arctan\big([?]\big) ¦ \dfrac{x}{\sqrt{1-x^2}} ¦ e=x/sqrt(1-x^2); v=x:0.1:0.9; ban=arc,sin,tan
 # Derivatives | 2.1 Rules
-80 ¦ Definition ¦ f'(x) = [?] ¦ \lim_{h\to0}\dfrac{f(x+h)-f(x)}{h} ¦
+~80 ¦ Definition ¦ f'(x) = [?] ¦ \lim_{h\to0}\dfrac{f(x+h)-f(x)}{h} ¦
 81 ¦ Product rule ¦ (uv)' = [?] ¦ u'v+uv' ¦
 81 ¦ Quotient rule ¦ \left(\dfrac{u}{v}\right)' = [?] ¦ \dfrac{u'v-uv'}{v^2} ¦
-82 ¦ Chain rule ¦ \dfrac{d}{dx}f(g(x)) = [?] ¦ f'(g(x))\,g'(x) ¦
-83 ¦ Second derivative of a composition ¦ (f\circ g)'' = [?] ¦ f''(g)\,(g')^2+f'(g)\,g'' ¦
+~82 ¦ Chain rule ¦ \dfrac{d}{dx}f(g(x)) = [?] ¦ f'(g(x))\,g'(x) ¦
+~83 ¦ Second derivative of a composition ¦ (f\circ g)'' = [?] ¦ f''(g)\,(g')^2+f'(g)\,g'' ¦
 84 ¦ General Leibniz rule ¦ (uv)^{(n)} = [?] ¦ \sum_{k=0}^{n}\binom{n}{k}u^{(k)}v^{(n-k)} ¦
 85 ¦ Inverse function ¦ (f^{-1})'(y) = [?] ¦ \dfrac{1}{f'(f^{-1}(y))} ¦
-86 ¦ Implicit differentiation ¦ F(x,y)=0:\quad \dfrac{dy}{dx} = [?] ¦ -\dfrac{F_x}{F_y} ¦
-87 ¦ Logarithmic differentiation ¦ y=\prod f_i^{a_i}:\quad \dfrac{y'}{y} = [?] ¦ \sum a_i\dfrac{f_i'}{f_i} ¦
+~86 ¦ Implicit differentiation ¦ F(x,y)=0:\quad \dfrac{dy}{dx} = [?] ¦ -\dfrac{F_x}{F_y} ¦
+~87 ¦ Logarithmic differentiation ¦ y=\prod f_i^{a_i}:\quad \dfrac{y'}{y} = [?] ¦ \sum a_i\dfrac{f_i'}{f_i} ¦
 88 ¦ Parametric ¦ \dfrac{dy}{dx} = [?],\quad \dfrac{d^2y}{dx^2} = \ ? ¦ \dfrac{\dot y}{\dot x},\quad \dfrac{\dot x\ddot y-\dot y\ddot x}{\dot x^3} ¦
-89 ¦ Curvature ¦ y=f(x):\quad \kappa = [?] ¦ \dfrac{|y''|}{(1+y'^2)^{3/2}},\ \text{radius } 1/\kappa ¦
-90 ¦ Polar curve ¦ r(\theta):\quad \dfrac{dy}{dx} = [?] ¦ \dfrac{r'\sin\theta+r\cos\theta}{r'\cos\theta-r\sin\theta} ¦
+^89 ¦ Curvature ¦ y=f(x):\quad \kappa = [?] ¦ \dfrac{|y''|}{(1+y'^2)^{3/2}},\ \text{radius } 1/\kappa ¦
+^90 ¦ Polar curve ¦ r(\theta):\quad \dfrac{dy}{dx} = [?] ¦ \dfrac{r'\sin\theta+r\cos\theta}{r'\cos\theta-r\sin\theta} ¦
 91 ¦ L'Hôpital's rule ¦ \tfrac00 \text{ or } \tfrac{\infty}{\infty}:\quad \lim\dfrac{f}{g} = [?] ¦ \lim\dfrac{f'}{g'}\ \text{(if it exists)} ¦
-92 ¦ Mean value theorem ¦ \text{Statement} ¦ f \text{ continuous on } [a,b],\ \text{differentiable on } (a,b) \Rightarrow \exists c\in(a,b):\ f'(c)=\dfrac{f(b)-f(a)}{b-a} ¦
+~92 ¦ Mean value theorem ¦ \text{Statement} ¦ f \text{ continuous on } [a,b],\ \text{differentiable on } (a,b) \Rightarrow \exists c\in(a,b):\ f'(c)=\dfrac{f(b)-f(a)}{b-a} ¦
 # Derivatives | 2.2 Standard
-93 ¦ Powers ¦ \dfrac{d}{dx}x^n = [?] ¦ nx^{n-1} ¦ e=n x^(n-1); v=n:1.2:3.5
-93 ¦ Exponentials ¦ \dfrac{d}{dx}e^{ax} = [?] ¦ ae^{ax} ¦ e=a e^(a x)
+~93 ¦ Powers ¦ \dfrac{d}{dx}x^n = [?] ¦ nx^{n-1} ¦ e=n x^(n-1); v=n:1.2:3.5
+~93 ¦ Exponentials ¦ \dfrac{d}{dx}e^{ax} = [?] ¦ ae^{ax} ¦ e=a e^(a x)
 93 ¦ Exponentials ¦ \dfrac{d}{dx}a^x = [?] ¦ a^x\ln a ¦ e=a^x ln(a)
-94 ¦ Logarithms ¦ \dfrac{d}{dx}\ln|x| = [?] ¦ \dfrac1x ¦ e=1/x; v=x:-2:2; ban=ln
+~94 ¦ Logarithms ¦ \dfrac{d}{dx}\ln|x| = [?] ¦ \dfrac1x ¦ e=1/x; v=x:-2:2; ban=ln
 94 ¦ Logarithms ¦ \dfrac{d}{dx}\log_a x = [?] ¦ \dfrac{1}{x\ln a} ¦ e=1/(x ln(a))
 95 ¦ x to the x ¦ \dfrac{d}{dx}x^x = [?] ¦ x^x(1+\ln x) ¦ e=x^x(1+ln(x))
 96 ¦ Trig ¦ \dfrac{d}{dx}\tan x = [?] ¦ \sec^2x ¦ e=sec(x)^2; ban=tan
@@ -367,62 +369,62 @@
 98 ¦ Inverse trig ¦ \dfrac{d}{dx}\arcsin x = [?] ¦ \dfrac{1}{\sqrt{1-x^2}} ¦ e=1/sqrt(1-x^2); v=x:-0.9:0.9; ban=arc
 98 ¦ Inverse trig ¦ \dfrac{d}{dx}\arccos x = [?] ¦ -\dfrac{1}{\sqrt{1-x^2}} ¦ e=-1/sqrt(1-x^2); v=x:-0.9:0.9; ban=arc
 99 ¦ Inverse trig ¦ \dfrac{d}{dx}\arctan x = [?] ¦ \dfrac{1}{1+x^2} ¦ e=1/(1+x^2); v=x:-2:2; ban=arc
-99 ¦ Inverse trig ¦ \dfrac{d}{dx}\operatorname{arcsec}x = [?] ¦ \dfrac{1}{|x|\sqrt{x^2-1}} ¦ e=1/(abs(x)sqrt(x^2-1)); v=x:1.2:3; ban=arc
+~99 ¦ Inverse trig ¦ \dfrac{d}{dx}\operatorname{arcsec}x = [?] ¦ \dfrac{1}{|x|\sqrt{x^2-1}} ¦ e=1/(abs(x)sqrt(x^2-1)); v=x:1.2:3; ban=arc
 100 ¦ Hyperbolic ¦ \dfrac{d}{dx}\sinh x = [?] ¦ \cosh x ¦ e=cosh(x); ban=sinh
 100 ¦ Hyperbolic ¦ \dfrac{d}{dx}\cosh x = [?] ¦ \sinh x\ \text{(no minus sign)} ¦ e=sinh(x); ban=cosh
 100 ¦ Hyperbolic ¦ \dfrac{d}{dx}\tanh x = [?] ¦ \operatorname{sech}^2x ¦ e=sech(x)^2; ban=tanh
 101 ¦ Inverse hyperbolic ¦ \dfrac{d}{dx}\operatorname{arsinh}x = [?] ¦ \dfrac{1}{\sqrt{x^2+1}} ¦ e=1/sqrt(x^2+1); ban=ar
 101 ¦ Inverse hyperbolic ¦ \dfrac{d}{dx}\operatorname{arcosh}x = [?] ¦ \dfrac{1}{\sqrt{x^2-1}} ¦ e=1/sqrt(x^2-1); v=x:1.2:3; ban=ar
 101 ¦ Inverse hyperbolic ¦ \dfrac{d}{dx}\operatorname{artanh}x = [?] ¦ \dfrac{1}{1-x^2} ¦ e=1/(1-x^2); v=x:-0.8:0.8; ban=ar
-102 ¦ ln|sec + tan| ¦ \dfrac{d}{dx}\ln|\sec x+\tan x| = [?] ¦ \sec x ¦ e=sec(x); ban=ln
-103 ¦ Absolute value ¦ \dfrac{d}{dx}|x| = [?]\quad (x\ne0) ¦ \operatorname{sgn}x\ \ \big(\text{and } \tfrac{d}{dx}\operatorname{sgn}x=2\delta(x)\big) ¦ e=sgn(x); v=x:-2:2
+~102 ¦ ln|sec + tan| ¦ \dfrac{d}{dx}\ln|\sec x+\tan x| = [?] ¦ \sec x ¦ e=sec(x); ban=ln
+~103 ¦ Absolute value ¦ \dfrac{d}{dx}|x| = [?]\quad (x\ne0) ¦ \operatorname{sgn}x\ \ \big(\text{and } \tfrac{d}{dx}\operatorname{sgn}x=2\delta(x)\big) ¦ e=sgn(x); v=x:-2:2
 104 ¦ Fundamental theorem of calculus ¦ \dfrac{d}{dx}\int_a^{g(x)}f(t)\,dt = [?] ¦ f(g(x))\,g'(x) ¦
-105 ¦ Error function ¦ \dfrac{d}{dx}\operatorname{erf}x = [?] ¦ \dfrac{2}{\sqrt\pi}e^{-x^2} ¦ e=2/sqrt(pi)*e^(-x^2); ban=erf
-105 ¦ Gamma function ¦ \dfrac{d}{dx}\Gamma(x) = [?] ¦ \Gamma(x)\psi(x)\ \ (\psi=\text{digamma}) ¦
-106 ¦ Lambert W ¦ We^W=x:\quad W'(x) = [?] ¦ \dfrac{W(x)}{x(1+W(x))} ¦
-107 ¦ f to the g ¦ \dfrac{d}{dx}\left[f(x)^{g(x)}\right] = [?] ¦ f^g\left(g'\ln f+\dfrac{gf'}{f}\right) ¦
+^105 ¦ Error function ¦ \dfrac{d}{dx}\operatorname{erf}x = [?] ¦ \dfrac{2}{\sqrt\pi}e^{-x^2} ¦ e=2/sqrt(pi)*e^(-x^2); ban=erf
+^105 ¦ Gamma function ¦ \dfrac{d}{dx}\Gamma(x) = [?] ¦ \Gamma(x)\psi(x)\ \ (\psi=\text{digamma}) ¦
+^106 ¦ Lambert W ¦ We^W=x:\quad W'(x) = [?] ¦ \dfrac{W(x)}{x(1+W(x))} ¦
+^107 ¦ f to the g ¦ \dfrac{d}{dx}\left[f(x)^{g(x)}\right] = [?] ¦ f^g\left(g'\ln f+\dfrac{gf'}{f}\right) ¦
 # Derivatives | 2.3 Higher and Advanced
 108 ¦ nth derivative ¦ \dfrac{d^n}{dx^n}\sin x = [?] ¦ \sin\left(x+\tfrac{n\pi}{2}\right) ¦ e=sin(x+n pi/2); v=n:i1:7
 108 ¦ nth derivative ¦ \dfrac{d^n}{dx^n}\cos x = [?] ¦ \cos\left(x+\tfrac{n\pi}{2}\right) ¦ e=cos(x+n pi/2); v=n:i1:7
 109 ¦ nth derivative ¦ \dfrac{d^n}{dx^n}\dfrac{1}{ax+b} = [?] ¦ \dfrac{(-1)^n n!\,a^n}{(ax+b)^{n+1}} ¦ e=(-1)^n n! a^n/(a x+b)^(n+1); v=n:i1:6
 109 ¦ nth derivative ¦ \dfrac{d^n}{dx^n}\ln x = [?] ¦ \dfrac{(-1)^{n-1}(n-1)!}{x^n} ¦ e=(-1)^(n-1)(n-1)!/x^n; v=n:i1:6
-110 ¦ nth derivative ¦ \dfrac{d^n}{dx^n}\left[e^{ax}\sin bx\right] = [?] ¦ (a^2+b^2)^{n/2}e^{ax}\sin(bx+n\varphi),\ \tan\varphi=b/a ¦
+^110 ¦ nth derivative ¦ \dfrac{d^n}{dx^n}\left[e^{ax}\sin bx\right] = [?] ¦ (a^2+b^2)^{n/2}e^{ax}\sin(bx+n\varphi),\ \tan\varphi=b/a ¦
 111 ¦ Taylor's theorem ¦ f(x) = [?]\ \text{(with Lagrange remainder)} ¦ \sum_{k=0}^{n}\dfrac{f^{(k)}(a)}{k!}(x-a)^k+\dfrac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1} ¦
 112 ¦ Leibniz integral rule ¦ \dfrac{d}{dx}\int_{a(x)}^{b(x)}f(x,t)\,dt = [?] ¦ f(x,b)b'-f(x,a)a'+\int_a^b\dfrac{\partial f}{\partial x}dt ¦
-113 ¦ Multivariable chain rule ¦ \dfrac{d}{dt}f(x(t),y(t)) = [?] ¦ \dfrac{\partial f}{\partial x}\dot x+\dfrac{\partial f}{\partial y}\dot y=\nabla f\cdot\dot{\mathbf r} ¦
-114 ¦ Euler's homogeneous function theorem ¦ f(\lambda\mathbf x)=\lambda^kf(\mathbf x)\Rightarrow\ \mathbf x\cdot\nabla f = [?] ¦ kf ¦
-115 ¦ Triple product rule ¦ \left(\dfrac{\partial x}{\partial y}\right)_z\left(\dfrac{\partial y}{\partial z}\right)_x\left(\dfrac{\partial z}{\partial x}\right)_y = [?] ¦ -1 ¦ e=-1
-116 ¦ Euler–Lagrange equation ¦ \delta\int L(y,y',x)\,dx=0 \iff [?] ¦ \dfrac{\partial L}{\partial y}-\dfrac{d}{dx}\dfrac{\partial L}{\partial y'}=0 ¦
-117 ¦ Jacobian ¦ dx\,dy = [?]\,du\,dv ¦ \left|\dfrac{\partial(x,y)}{\partial(u,v)}\right|,\quad \dfrac{\partial(x,y)}{\partial(u,v)}=1\Big/\dfrac{\partial(u,v)}{\partial(x,y)} ¦
-118 ¦ Stationary points ¦ D=f_{xx}f_{yy}-f_{xy}^2:\ \text{classify} ¦ D>0,f_{xx}>0:\text{ min};\ D>0,f_{xx}<0:\text{ max};\ D<0:\text{ saddle} ¦
-119 ¦ Lagrange multipliers ¦ \text{Extremise } f \text{ subject to } g=0 ¦ \nabla f=\lambda\nabla g \text{ together with } g=0 ¦
+^113 ¦ Multivariable chain rule ¦ \dfrac{d}{dt}f(x(t),y(t)) = [?] ¦ \dfrac{\partial f}{\partial x}\dot x+\dfrac{\partial f}{\partial y}\dot y=\nabla f\cdot\dot{\mathbf r} ¦
+^114 ¦ Euler's homogeneous function theorem ¦ f(\lambda\mathbf x)=\lambda^kf(\mathbf x)\Rightarrow\ \mathbf x\cdot\nabla f = [?] ¦ kf ¦
+^115 ¦ Triple product rule ¦ \left(\dfrac{\partial x}{\partial y}\right)_z\left(\dfrac{\partial y}{\partial z}\right)_x\left(\dfrac{\partial z}{\partial x}\right)_y = [?] ¦ -1 ¦ e=-1
+^116 ¦ Euler–Lagrange equation ¦ \delta\int L(y,y',x)\,dx=0 \iff [?] ¦ \dfrac{\partial L}{\partial y}-\dfrac{d}{dx}\dfrac{\partial L}{\partial y'}=0 ¦
+^117 ¦ Jacobian ¦ dx\,dy = [?]\,du\,dv ¦ \left|\dfrac{\partial(x,y)}{\partial(u,v)}\right|,\quad \dfrac{\partial(x,y)}{\partial(u,v)}=1\Big/\dfrac{\partial(u,v)}{\partial(x,y)} ¦
+^118 ¦ Stationary points ¦ D=f_{xx}f_{yy}-f_{xy}^2:\ \text{classify} ¦ D>0,f_{xx}>0:\text{ min};\ D>0,f_{xx}<0:\text{ max};\ D<0:\text{ saddle} ¦
+^119 ¦ Lagrange multipliers ¦ \text{Extremise } f \text{ subject to } g=0 ¦ \nabla f=\lambda\nabla g \text{ together with } g=0 ¦
 # Derivatives | 2.4 Vector Calculus
-120 ¦ Product rules ¦ \nabla\cdot(f\mathbf A) = [?],\quad \nabla\times(f\mathbf A)=\ ? ¦ f\nabla\cdot\mathbf A+\mathbf A\cdot\nabla f,\quad f\nabla\times\mathbf A+\nabla f\times\mathbf A ¦
-121 ¦ Zero identities ¦ \nabla\times(\nabla f) = [?],\quad \nabla\cdot(\nabla\times\mathbf A)=\ ? ¦ 0,\quad 0 ¦
-122 ¦ Curl of curl ¦ \nabla\times(\nabla\times\mathbf A) = [?] ¦ \nabla(\nabla\cdot\mathbf A)-\nabla^2\mathbf A ¦
-123 ¦ Divergence of a cross product ¦ \nabla\cdot(\mathbf A\times\mathbf B) = [?] ¦ \mathbf B\cdot(\nabla\times\mathbf A)-\mathbf A\cdot(\nabla\times\mathbf B) ¦
-124 ¦ Gradient of a dot product ¦ \nabla(\mathbf A\cdot\mathbf B) = [?] ¦ (\mathbf A\cdot\nabla)\mathbf B+(\mathbf B\cdot\nabla)\mathbf A+\mathbf A\times(\nabla\times\mathbf B)+\mathbf B\times(\nabla\times\mathbf A) ¦
-125 ¦ Position vector ¦ \nabla r = [?],\quad \nabla\cdot\mathbf r=\ ?,\quad \nabla\left(\tfrac1r\right)=\ ? ¦ \hat{\mathbf r},\quad 3,\quad -\dfrac{\hat{\mathbf r}}{r^2} ¦
-126 ¦ Laplacian of 1/r ¦ \nabla^2\dfrac1r = [?] ¦ -4\pi\delta^3(\mathbf r) ¦
-127 ¦ Spherical Laplacian ¦ \nabla^2f = [?]\ \text{(spherical)} ¦ \dfrac{1}{r^2}\partial_r\!\left(r^2\partial_rf\right)+\dfrac{1}{r^2\sin\theta}\partial_\theta\!\left(\sin\theta\,\partial_\theta f\right)+\dfrac{1}{r^2\sin^2\theta}\partial_\varphi^2f ¦
-128 ¦ Cylindrical Laplacian ¦ \nabla^2f = [?]\ \text{(cylindrical)} ¦ \dfrac1\rho\partial_\rho(\rho\,\partial_\rho f)+\dfrac{1}{\rho^2}\partial_\varphi^2f+\partial_z^2f ¦
+^120 ¦ Product rules ¦ \nabla\cdot(f\mathbf A) = [?],\quad \nabla\times(f\mathbf A)=\ ? ¦ f\nabla\cdot\mathbf A+\mathbf A\cdot\nabla f,\quad f\nabla\times\mathbf A+\nabla f\times\mathbf A ¦
+^121 ¦ Zero identities ¦ \nabla\times(\nabla f) = [?],\quad \nabla\cdot(\nabla\times\mathbf A)=\ ? ¦ 0,\quad 0 ¦
+^122 ¦ Curl of curl ¦ \nabla\times(\nabla\times\mathbf A) = [?] ¦ \nabla(\nabla\cdot\mathbf A)-\nabla^2\mathbf A ¦
+^123 ¦ Divergence of a cross product ¦ \nabla\cdot(\mathbf A\times\mathbf B) = [?] ¦ \mathbf B\cdot(\nabla\times\mathbf A)-\mathbf A\cdot(\nabla\times\mathbf B) ¦
+^124 ¦ Gradient of a dot product ¦ \nabla(\mathbf A\cdot\mathbf B) = [?] ¦ (\mathbf A\cdot\nabla)\mathbf B+(\mathbf B\cdot\nabla)\mathbf A+\mathbf A\times(\nabla\times\mathbf B)+\mathbf B\times(\nabla\times\mathbf A) ¦
+^125 ¦ Position vector ¦ \nabla r = [?],\quad \nabla\cdot\mathbf r=\ ?,\quad \nabla\left(\tfrac1r\right)=\ ? ¦ \hat{\mathbf r},\quad 3,\quad -\dfrac{\hat{\mathbf r}}{r^2} ¦
+^126 ¦ Laplacian of 1/r ¦ \nabla^2\dfrac1r = [?] ¦ -4\pi\delta^3(\mathbf r) ¦
+^127 ¦ Spherical Laplacian ¦ \nabla^2f = [?]\ \text{(spherical)} ¦ \dfrac{1}{r^2}\partial_r\!\left(r^2\partial_rf\right)+\dfrac{1}{r^2\sin\theta}\partial_\theta\!\left(\sin\theta\,\partial_\theta f\right)+\dfrac{1}{r^2\sin^2\theta}\partial_\varphi^2f ¦
+^128 ¦ Cylindrical Laplacian ¦ \nabla^2f = [?]\ \text{(cylindrical)} ¦ \dfrac1\rho\partial_\rho(\rho\,\partial_\rho f)+\dfrac{1}{\rho^2}\partial_\varphi^2f+\partial_z^2f ¦
 # Derivatives | 2.5 Matrix Calculus
-129 ¦ Linear and quadratic forms ¦ \dfrac{\partial}{\partial\mathbf x}(\mathbf a^T\mathbf x) = [?],\quad \dfrac{\partial}{\partial\mathbf x}(\mathbf x^TA\mathbf x)=\ ? ¦ \mathbf a,\quad (A+A^T)\mathbf x\ (=2A\mathbf x \text{ if symmetric}) ¦
-130 ¦ Differential of the inverse ¦ d(A^{-1}) = [?] ¦ -A^{-1}(dA)A^{-1} ¦
-131 ¦ Jacobi's formula ¦ \dfrac{d}{dt}\det A = [?] ¦ \det A\,\operatorname{tr}\!\left(A^{-1}\dfrac{dA}{dt}\right),\quad \dfrac{\partial\ln\det A}{\partial A}=A^{-T} ¦
-132 ¦ Trace derivatives ¦ \dfrac{\partial}{\partial A}\operatorname{tr}(AB) = [?],\quad \dfrac{\partial}{\partial A}\operatorname{tr}(A^TBA)=\ ? ¦ B^T,\quad (B+B^T)A ¦
-133 ¦ Matrix exponential ¦ \dfrac{d}{dt}e^{At} = [?] ¦ Ae^{At}=e^{At}A;\ \ e^{A+B}=e^Ae^B \text{ only if } [A,B]=0 ¦
+^129 ¦ Linear and quadratic forms ¦ \dfrac{\partial}{\partial\mathbf x}(\mathbf a^T\mathbf x) = [?],\quad \dfrac{\partial}{\partial\mathbf x}(\mathbf x^TA\mathbf x)=\ ? ¦ \mathbf a,\quad (A+A^T)\mathbf x\ (=2A\mathbf x \text{ if symmetric}) ¦
+^130 ¦ Differential of the inverse ¦ d(A^{-1}) = [?] ¦ -A^{-1}(dA)A^{-1} ¦
+^131 ¦ Jacobi's formula ¦ \dfrac{d}{dt}\det A = [?] ¦ \det A\,\operatorname{tr}\!\left(A^{-1}\dfrac{dA}{dt}\right),\quad \dfrac{\partial\ln\det A}{\partial A}=A^{-T} ¦
+^132 ¦ Trace derivatives ¦ \dfrac{\partial}{\partial A}\operatorname{tr}(AB) = [?],\quad \dfrac{\partial}{\partial A}\operatorname{tr}(A^TBA)=\ ? ¦ B^T,\quad (B+B^T)A ¦
+^133 ¦ Matrix exponential ¦ \dfrac{d}{dt}e^{At} = [?] ¦ Ae^{At}=e^{At}A;\ \ e^{A+B}=e^Ae^B \text{ only if } [A,B]=0 ¦
 # Integrals | 3.1 Standard
-134 ¦ Powers ¦ \displaystyle\int x^n\,dx = [?]\quad (n\ne-1) ¦ \dfrac{x^{n+1}}{n+1}+C ¦ e=x^(n+1)/(n+1); c; v=n:0.5:3
-134 ¦ Reciprocal ¦ \displaystyle\int\dfrac{dx}{x} = [?] ¦ \ln|x|+C ¦ e=ln(abs(x)); c
-135 ¦ Exponentials ¦ \displaystyle\int e^{ax}\,dx = [?] ¦ \dfrac{e^{ax}}{a}+C ¦ e=e^(a x)/a; c
+~134 ¦ Powers ¦ \displaystyle\int x^n\,dx = [?]\quad (n\ne-1) ¦ \dfrac{x^{n+1}}{n+1}+C ¦ e=x^(n+1)/(n+1); c; v=n:0.5:3
+~134 ¦ Reciprocal ¦ \displaystyle\int\dfrac{dx}{x} = [?] ¦ \ln|x|+C ¦ e=ln(abs(x)); c
+~135 ¦ Exponentials ¦ \displaystyle\int e^{ax}\,dx = [?] ¦ \dfrac{e^{ax}}{a}+C ¦ e=e^(a x)/a; c
 135 ¦ Exponentials ¦ \displaystyle\int a^x\,dx = [?] ¦ \dfrac{a^x}{\ln a}+C ¦ e=a^x/ln(a); c
 136 ¦ Logarithm ¦ \displaystyle\int\ln x\,dx = [?] ¦ x\ln x-x+C ¦ e=x ln(x)-x; c
 137 ¦ Power times log ¦ \displaystyle\int x^n\ln x\,dx = [?] ¦ \dfrac{x^{n+1}}{n+1}\left(\ln x-\dfrac{1}{n+1}\right)+C ¦ e=x^(n+1)/(n+1)*(ln(x)-1/(n+1)); c; v=n:0.5:3
-138 ¦ Log squared ¦ \displaystyle\int(\ln x)^2\,dx = [?] ¦ x\left(\ln^2x-2\ln x+2\right)+C ¦ e=x(ln(x)^2-2ln(x)+2); c
+~138 ¦ Log squared ¦ \displaystyle\int(\ln x)^2\,dx = [?] ¦ x\left(\ln^2x-2\ln x+2\right)+C ¦ e=x(ln(x)^2-2ln(x)+2); c
 139 ¦ Recognition forms ¦ \displaystyle\int\frac{f'}{f}dx = [?],\ \int f'e^{f}dx=\ ?,\ \int f'f^n dx=\ ? ¦ \ln|f|+C,\quad e^f+C,\quad \dfrac{f^{n+1}}{n+1}+C ¦
 140 ¦ x ln x ¦ \displaystyle\int\frac{dx}{x\ln x} = [?] ¦ \ln|\ln x|+C ¦ e=ln(abs(ln(x))); c; v=x:1.5:4
-141 ¦ x·eᵃˣ ¦ \displaystyle\int xe^{ax}\,dx = [?] ¦ e^{ax}\left(\dfrac{x}{a}-\dfrac{1}{a^2}\right)+C ¦ e=e^(a x)(x/a-1/a^2); c
+~141 ¦ x·eᵃˣ ¦ \displaystyle\int xe^{ax}\,dx = [?] ¦ e^{ax}\left(\dfrac{x}{a}-\dfrac{1}{a^2}\right)+C ¦ e=e^(a x)(x/a-1/a^2); c
 142 ¦ eᵃˣ sin bx ¦ \displaystyle\int e^{ax}\sin bx\,dx = [?] ¦ \dfrac{e^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}+C ¦ e=e^(a x)(a sin(b x)-b cos(b x))/(a^2+b^2); c
 143 ¦ eᵃˣ cos bx ¦ \displaystyle\int e^{ax}\cos bx\,dx = [?] ¦ \dfrac{e^{ax}(a\cos bx+b\sin bx)}{a^2+b^2}+C ¦ e=e^(a x)(a cos(b x)+b sin(b x))/(a^2+b^2); c
 144 ¦ Difference of squares ¦ \displaystyle\int\frac{dx}{x^2-a^2} = [?] ¦ \dfrac{1}{2a}\ln\left|\dfrac{x-a}{x+a}\right|+C ¦ e=ln(abs((x-a)/(x+a)))/(2a); c; v=x:3:5,a:1:2
@@ -436,21 +438,21 @@
 150 ¦ sin² ¦ \displaystyle\int\sin^2x\,dx = [?] ¦ \dfrac{x}{2}-\dfrac{\sin 2x}{4}+C ¦ e=x/2-sin(2x)/4; c
 150 ¦ cos² ¦ \displaystyle\int\cos^2x\,dx = [?] ¦ \dfrac{x}{2}+\dfrac{\sin 2x}{4}+C ¦ e=x/2+sin(2x)/4; c
 151 ¦ tan² ¦ \displaystyle\int\tan^2x\,dx = [?] ¦ \tan x-x+C ¦ e=tan(x)-x; c
-151 ¦ sec tan ¦ \displaystyle\int\sec x\tan x\,dx = [?] ¦ \sec x+C ¦ e=sec(x); c
+~151 ¦ sec tan ¦ \displaystyle\int\sec x\tan x\,dx = [?] ¦ \sec x+C ¦ e=sec(x); c
 152 ¦ sec³ ¦ \displaystyle\int\sec^3x\,dx = [?] ¦ \tfrac12\left(\sec x\tan x+\ln|\sec x+\tan x|\right)+C ¦ e=(sec(x)tan(x)+ln(abs(sec(x)+tan(x))))/2; c
-153 ¦ Odd powers ¦ \displaystyle\int\sin^3x\,dx = [?] ¦ -\cos x+\dfrac{\cos^3x}{3}+C ¦ e=-cos(x)+cos(x)^3/3; c
+~153 ¦ Odd powers ¦ \displaystyle\int\sin^3x\,dx = [?] ¦ -\cos x+\dfrac{\cos^3x}{3}+C ¦ e=-cos(x)+cos(x)^3/3; c
 154 ¦ Reduction formula ¦ \displaystyle\int\sin^nx\,dx = [?] ¦ -\dfrac{\sin^{n-1}x\cos x}{n}+\dfrac{n-1}{n}\int\sin^{n-2}x\,dx ¦
 155 ¦ Wallis ¦ \displaystyle\int_0^{\pi/2}\sin^nx\,dx = [?] ¦ \dfrac{n-1}{n}\cdot\dfrac{n-3}{n-2}\cdots,\ \text{ending in } \tfrac{\pi}{2} \text{ if } n \text{ even}, 1 \text{ if odd} ¦
 156 ¦ tan reduction ¦ \displaystyle\int\tan^nx\,dx = [?] ¦ \dfrac{\tan^{n-1}x}{n-1}-\int\tan^{n-2}x\,dx ¦
 157 ¦ Orthogonality on [−π, π] ¦ \int\sin mx\sin nx = [?],\ \int\cos mx\cos nx=\ ?,\ \int\sin mx\cos nx=\ ? ¦ \pi\delta_{mn},\quad \pi\delta_{mn}\ (2\pi \text{ if } m=n=0),\quad 0 ¦
 158 ¦ Standard definite ¦ \displaystyle\int_0^{2\pi}\frac{d\theta}{a+b\cos\theta} = [?]\quad (a>|b|) ¦ \dfrac{2\pi}{\sqrt{a^2-b^2}} ¦ e=2pi/sqrt(a^2-b^2); v=a:2:3,b:0.2:1.5
 159 ¦ 1/(1 + sin x) ¦ \displaystyle\int\frac{dx}{1+\sin x} = [?] ¦ \tan x-\sec x+C ¦ e=tan(x)-sec(x); c
-160 ¦ x sin x ¦ \displaystyle\int x\sin x\,dx = [?] ¦ \sin x-x\cos x+C ¦ e=sin(x)-x cos(x); c
-160 ¦ x cos x ¦ \displaystyle\int x\cos x\,dx = [?] ¦ \cos x+x\sin x+C ¦ e=cos(x)+x sin(x); c
+~160 ¦ x sin x ¦ \displaystyle\int x\sin x\,dx = [?] ¦ \sin x-x\cos x+C ¦ e=sin(x)-x cos(x); c
+~160 ¦ x cos x ¦ \displaystyle\int x\cos x\,dx = [?] ¦ \cos x+x\sin x+C ¦ e=cos(x)+x sin(x); c
 161 ¦ Symmetric ratio ¦ \displaystyle\int_0^{\pi/2}\frac{\sin^nx}{\sin^nx+\cos^nx}dx = [?] ¦ \dfrac{\pi}{4}\ \text{(any } n) ¦ e=pi/4
 162 ¦ King's rule classic ¦ \displaystyle\int_0^{\pi}\frac{x\sin x}{1+\cos^2x}dx = [?] ¦ \dfrac{\pi^2}{4} ¦ e=pi^2/4
-163 ¦ sin ax cos bx ¦ \displaystyle\int\sin ax\cos bx\,dx = [?]\quad (a\ne\pm b) ¦ -\dfrac{\cos(a+b)x}{2(a+b)}-\dfrac{\cos(a-b)x}{2(a-b)}+C ¦ e=-cos((a+b)x)/(2(a+b))-cos((a-b)x)/(2(a-b)); c; v=a:1:1.5,b:2:3
-164 ¦ a sin x + b cos x ¦ \displaystyle\int\frac{dx}{a\sin x+b\cos x} = [?] ¦ \dfrac1R\ln\left|\tan\dfrac{x+\varphi}{2}\right|+C,\ R=\sqrt{a^2+b^2},\ \tan\varphi=b/a ¦
+~163 ¦ sin ax cos bx ¦ \displaystyle\int\sin ax\cos bx\,dx = [?]\quad (a\ne\pm b) ¦ -\dfrac{\cos(a+b)x}{2(a+b)}-\dfrac{\cos(a-b)x}{2(a-b)}+C ¦ e=-cos((a+b)x)/(2(a+b))-cos((a-b)x)/(2(a-b)); c; v=a:1:1.5,b:2:3
+~164 ¦ a sin x + b cos x ¦ \displaystyle\int\frac{dx}{a\sin x+b\cos x} = [?] ¦ \dfrac1R\ln\left|\tan\dfrac{x+\varphi}{2}\right|+C,\ R=\sqrt{a^2+b^2},\ \tan\varphi=b/a ¦
 # Integrals | 3.3 Algebraic Forms
 165 ¦ a² + x² ¦ \displaystyle\int\frac{dx}{a^2+x^2} = [?] ¦ \dfrac1a\arctan\dfrac{x}{a}+C ¦ e=arctan(x/a)/a; c
 166 ¦ √(a² − x²) ¦ \displaystyle\int\frac{dx}{\sqrt{a^2-x^2}} = [?] ¦ \arcsin\dfrac{x}{a}+C ¦ e=arcsin(x/a); c; v=x:0.1:0.9,a:1.2:2
@@ -459,165 +461,165 @@
 169 ¦ a² − x² ¦ \displaystyle\int\frac{dx}{a^2-x^2} = [?] ¦ \dfrac1a\operatorname{artanh}\dfrac{x}{a}=\dfrac{1}{2a}\ln\left|\dfrac{a+x}{a-x}\right|+C ¦ e=ln(abs((a+x)/(a-x)))/(2a); c; v=x:0.1:0.9,a:1.2:2
 170 ¦ Trig substitutions ¦ \sqrt{a^2-x^2},\ \sqrt{a^2+x^2},\ \sqrt{x^2-a^2}:\ \text{substitute?} ¦ x=a\sin\theta;\quad x=a\tan\theta\ (a\sinh u);\quad x=a\sec\theta\ (a\cosh u) ¦
 171 ¦ √(a² − x²) ¦ \displaystyle\int\sqrt{a^2-x^2}\,dx = [?] ¦ \dfrac{x}{2}\sqrt{a^2-x^2}+\dfrac{a^2}{2}\arcsin\dfrac{x}{a}+C ¦ e=x/2*sqrt(a^2-x^2)+a^2/2*arcsin(x/a); c; v=x:0.1:0.9,a:1.2:2
-172 ¦ √(x² + a²) ¦ \displaystyle\int\sqrt{x^2+a^2}\,dx = [?] ¦ \dfrac{x}{2}\sqrt{x^2+a^2}+\dfrac{a^2}{2}\ln\left(x+\sqrt{x^2+a^2}\right)+C ¦ e=x/2*sqrt(x^2+a^2)+a^2/2*ln(x+sqrt(x^2+a^2)); c
-173 ¦ x√(x² − a²) ¦ \displaystyle\int\frac{dx}{x\sqrt{x^2-a^2}} = [?] ¦ \dfrac1a\operatorname{arcsec}\dfrac{|x|}{a}+C ¦ e=arcsec(abs(x)/a)/a; c; v=x:2.5:4,a:1:2
-174 ¦ (x² + a²)² ¦ \displaystyle\int\frac{dx}{(x^2+a^2)^2} = [?] ¦ \dfrac{x}{2a^2(x^2+a^2)}+\dfrac{1}{2a^3}\arctan\dfrac{x}{a}+C ¦ e=x/(2a^2(x^2+a^2))+arctan(x/a)/(2a^3); c
+~172 ¦ √(x² + a²) ¦ \displaystyle\int\sqrt{x^2+a^2}\,dx = [?] ¦ \dfrac{x}{2}\sqrt{x^2+a^2}+\dfrac{a^2}{2}\ln\left(x+\sqrt{x^2+a^2}\right)+C ¦ e=x/2*sqrt(x^2+a^2)+a^2/2*ln(x+sqrt(x^2+a^2)); c
+~173 ¦ x√(x² − a²) ¦ \displaystyle\int\frac{dx}{x\sqrt{x^2-a^2}} = [?] ¦ \dfrac1a\operatorname{arcsec}\dfrac{|x|}{a}+C ¦ e=arcsec(abs(x)/a)/a; c; v=x:2.5:4,a:1:2
+~174 ¦ (x² + a²)² ¦ \displaystyle\int\frac{dx}{(x^2+a^2)^2} = [?] ¦ \dfrac{x}{2a^2(x^2+a^2)}+\dfrac{1}{2a^3}\arctan\dfrac{x}{a}+C ¦ e=x/(2a^2(x^2+a^2))+arctan(x/a)/(2a^3); c
 175 ¦ Completing the square ¦ \displaystyle\int\frac{dx}{x^2+bx+c} = [?]\quad (4c>b^2) ¦ \dfrac{2}{\sqrt{4c-b^2}}\arctan\dfrac{2x+b}{\sqrt{4c-b^2}}+C ¦ e=2/sqrt(4c-b^2)*arctan((2x+b)/sqrt(4c-b^2)); c; v=b:0.5:1.5,c:2:3
 176 ¦ arctan ¦ \displaystyle\int\arctan x\,dx = [?] ¦ x\arctan x-\tfrac12\ln(1+x^2)+C ¦ e=x arctan(x)-ln(1+x^2)/2; c
 176 ¦ arcsin ¦ \displaystyle\int\arcsin x\,dx = [?] ¦ x\arcsin x+\sqrt{1-x^2}+C ¦ e=x arcsin(x)+sqrt(1-x^2); c; v=x:0.1:0.9
-177 ¦ Inverse-function integral ¦ \displaystyle\int f^{-1}(x)\,dx = [?] ¦ xf^{-1}(x)-F\big(f^{-1}(x)\big)+C,\ F'=f ¦
-178 ¦ x/√(a² − x²) ¦ \displaystyle\int\frac{x\,dx}{\sqrt{a^2-x^2}} = [?] ¦ -\sqrt{a^2-x^2}+C ¦ e=-sqrt(a^2-x^2); c; v=x:0.1:0.9,a:1.2:2
-178 ¦ x/(x² + a²) ¦ \displaystyle\int\frac{x\,dx}{x^2+a^2} = [?] ¦ \tfrac12\ln(x^2+a^2)+C ¦ e=ln(x^2+a^2)/2; c
-179 ¦ Euler substitution ¦ \displaystyle\int R\left(x,\sqrt{ax^2+bx+c}\right)dx,\ a>0:\ \text{substitute?} ¦ \sqrt{ax^2+bx+c}=t-\sqrt a\,x\ \text{(integrand becomes rational in } t) ¦
+~177 ¦ Inverse-function integral ¦ \displaystyle\int f^{-1}(x)\,dx = [?] ¦ xf^{-1}(x)-F\big(f^{-1}(x)\big)+C,\ F'=f ¦
+~178 ¦ x/√(a² − x²) ¦ \displaystyle\int\frac{x\,dx}{\sqrt{a^2-x^2}} = [?] ¦ -\sqrt{a^2-x^2}+C ¦ e=-sqrt(a^2-x^2); c; v=x:0.1:0.9,a:1.2:2
+~178 ¦ x/(x² + a²) ¦ \displaystyle\int\frac{x\,dx}{x^2+a^2} = [?] ¦ \tfrac12\ln(x^2+a^2)+C ¦ e=ln(x^2+a^2)/2; c
+~179 ¦ Euler substitution ¦ \displaystyle\int R\left(x,\sqrt{ax^2+bx+c}\right)dx,\ a>0:\ \text{substitute?} ¦ \sqrt{ax^2+bx+c}=t-\sqrt a\,x\ \text{(integrand becomes rational in } t) ¦
 # Integrals | 3.4 Techniques
-180 ¦ Integration by parts ¦ \displaystyle\int u\,dv = [?] ¦ uv-\int v\,du;\ \ \text{LIATE: Log, Inverse trig, Algebraic, Trig, Exponential} ¦
-181 ¦ Tabular (DI) method ¦ \displaystyle\int x^3e^x\,dx = [?] ¦ e^x(x^3-3x^2+6x-6)+C ¦ e=e^x(x^3-3x^2+6x-6); c
-182 ¦ Partial fractions ¦ \text{Terms for } (x-a)^k \text{ and } x^2+px+q ¦ \dfrac{A_1}{x-a}+\cdots+\dfrac{A_k}{(x-a)^k};\quad \dfrac{Bx+C}{x^2+px+q} ¦
+~180 ¦ Integration by parts ¦ \displaystyle\int u\,dv = [?] ¦ uv-\int v\,du;\ \ \text{LIATE: Log, Inverse trig, Algebraic, Trig, Exponential} ¦
+~181 ¦ Tabular (DI) method ¦ \displaystyle\int x^3e^x\,dx = [?] ¦ e^x(x^3-3x^2+6x-6)+C ¦ e=e^x(x^3-3x^2+6x-6); c
+~182 ¦ Partial fractions ¦ \text{Terms for } (x-a)^k \text{ and } x^2+px+q ¦ \dfrac{A_1}{x-a}+\cdots+\dfrac{A_k}{(x-a)^k};\quad \dfrac{Bx+C}{x^2+px+q} ¦
 183 ¦ King's rule ¦ \displaystyle\int_a^bf(x)\,dx = \int_a^b[?]\,dx ¦ f(a+b-x) ¦
 184 ¦ Symmetric ratio ¦ \displaystyle\int_0^a\frac{f(x)}{f(x)+f(a-x)}dx = [?] ¦ \dfrac{a}{2} ¦ e=a/2
 185 ¦ Symmetry ¦ \displaystyle\int_{-a}^{a}\frac{f(x)}{1+e^x}dx = [?]\quad (f \text{ even}) ¦ \int_0^af(x)\,dx;\ \ \text{odd } f\Rightarrow\int_{-a}^af=0 ¦
 186 ¦ Feynman's trick ¦ I(t)=\displaystyle\int_0^1\frac{x^t-1}{\ln x}dx = [?] ¦ \ln(1+t) ¦ e=ln(1+t); v=t:0.5:3
-187 ¦ Laplace-transform trick ¦ \displaystyle\int_0^\infty\frac{f(x)}{x}dx = [?] ¦ \int_0^\infty\mathcal L\{f\}(s)\,ds ¦
-188 ¦ Cauchy repeated integration ¦ \displaystyle\int_a^x\!\!\int_a^{t_{n-1}}\!\!\cdots\int_a^{t_1}f = [?] ¦ \dfrac{1}{(n-1)!}\int_a^x(x-t)^{n-1}f(t)\,dt ¦
+^187 ¦ Laplace-transform trick ¦ \displaystyle\int_0^\infty\frac{f(x)}{x}dx = [?] ¦ \int_0^\infty\mathcal L\{f\}(s)\,ds ¦
+^188 ¦ Cauchy repeated integration ¦ \displaystyle\int_a^x\!\!\int_a^{t_{n-1}}\!\!\cdots\int_a^{t_1}f = [?] ¦ \dfrac{1}{(n-1)!}\int_a^x(x-t)^{n-1}f(t)\,dt ¦
 189 ¦ Reduction formula ¦ I_n=\displaystyle\int x^ne^x\,dx:\quad I_n = [?] ¦ x^ne^x-nI_{n-1}\quad\left(J_n=\int_0^1x^ne^xdx=e-nJ_{n-1}\right) ¦
 190 ¦ Riemann sum ¦ \displaystyle\lim_{n\to\infty}\frac1n\sum_{k=1}^nf\left(\frac kn\right) = [?] ¦ \int_0^1f(x)\,dx ¦
 191 ¦ Integral test bounds ¦ f \text{ decreasing}:\ \ [?]\le\sum_{k=1}^nf(k)\le\ ? ¦ \int_1^{n+1}f\ \le\ \sum f(k)\ \le\ f(1)+\int_1^nf ¦
-192 ¦ Ostrogradsky–Hermite ¦ \text{Rational part of } \int\frac PQ\,dx ¦ \text{Found without factorising } Q, \text{ using } \gcd(Q,Q') ¦
+^192 ¦ Ostrogradsky–Hermite ¦ \text{Rational part of } \int\frac PQ\,dx ¦ \text{Found without factorising } Q, \text{ using } \gcd(Q,Q') ¦
 # Integrals | 3.5 Gaussian
 193 ¦ Gaussian ¦ \displaystyle\int_{-\infty}^{\infty}e^{-x^2}dx = [?] ¦ \sqrt\pi ¦ e=sqrt(pi)
 194 ¦ Gaussian ¦ \displaystyle\int_{-\infty}^{\infty}e^{-ax^2}dx = [?] ¦ \sqrt{\dfrac{\pi}{a}} ¦ e=sqrt(pi/a)
-194 ¦ Half-line ¦ \displaystyle\int_0^{\infty}e^{-ax^2}dx = [?] ¦ \dfrac12\sqrt{\dfrac{\pi}{a}} ¦ e=sqrt(pi/a)/2
-195 ¦ Second moment ¦ \displaystyle\int_{-\infty}^{\infty}x^2e^{-ax^2}dx = [?] ¦ \dfrac{1}{2a}\sqrt{\dfrac{\pi}{a}} ¦ e=sqrt(pi/a)/(2a)
-196 ¦ Even moments ¦ \displaystyle\int_{-\infty}^{\infty}x^{2n}e^{-ax^2}dx = [?] ¦ \dfrac{(2n-1)!!}{(2a)^n}\sqrt{\dfrac{\pi}{a}} ¦ e=(2n-1)!!/(2a)^n*sqrt(pi/a); v=n:i1:5
-197 ¦ Half-line odd moment ¦ \displaystyle\int_0^{\infty}xe^{-ax^2}dx = [?] ¦ \dfrac{1}{2a} ¦ e=1/(2a)
-197 ¦ Half-line odd moments ¦ \displaystyle\int_0^{\infty}x^{2n+1}e^{-ax^2}dx = [?] ¦ \dfrac{n!}{2a^{n+1}} ¦ e=n!/(2a^(n+1)); v=n:i1:5
-198 ¦ General moment ¦ \displaystyle\int_0^{\infty}x^ne^{-ax^2}dx = [?] ¦ \dfrac{\Gamma\left(\frac{n+1}{2}\right)}{2a^{(n+1)/2}} ¦ e=Gamma((n+1)/2)/(2a^((n+1)/2)); v=n:0.5:4
-199 ¦ Completing the square ¦ \displaystyle\int_{-\infty}^{\infty}e^{-ax^2+bx+c}dx = [?] ¦ \sqrt{\dfrac{\pi}{a}}\,e^{\frac{b^2}{4a}+c} ¦ e=sqrt(pi/a)e^(b^2/(4a)+c)
-200 ¦ Fourier transform of a Gaussian ¦ \displaystyle\int_{-\infty}^{\infty}e^{-ax^2}e^{-ikx}dx = [?] ¦ \sqrt{\dfrac{\pi}{a}}\,e^{-k^2/4a} ¦ e=sqrt(pi/a)e^(-k^2/(4a))
-201 ¦ Gaussian cosine ¦ \displaystyle\int_{-\infty}^{\infty}e^{-x^2}\cos(2bx)\,dx = [?] ¦ \sqrt\pi\,e^{-b^2} ¦ e=sqrt(pi)e^(-b^2)
-202 ¦ Fresnel-type ¦ \displaystyle\int_{-\infty}^{\infty}e^{iax^2}dx = [?]\quad (a>0) ¦ \sqrt{\dfrac{\pi}{a}}\,e^{i\pi/4} ¦
-203 ¦ Multivariate Gaussian ¦ \displaystyle\int_{\mathbb R^n}e^{-\frac12\mathbf x^TA\mathbf x+\mathbf J^T\mathbf x}d^n\mathbf x = [?] ¦ \sqrt{\dfrac{(2\pi)^n}{\det A}}\,e^{\frac12\mathbf J^TA^{-1}\mathbf J} ¦
-204 ¦ Normal distribution ¦ \langle(x-\mu)^4\rangle = [?]\ \text{for } N(\mu,\sigma^2) ¦ 3\sigma^4\quad\left(p(x)=\tfrac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/2\sigma^2}\right) ¦ e=3sigma^4
-205 ¦ Wick / Isserlis ¦ \langle x_1x_2x_3x_4\rangle = [?]\ \text{(zero-mean Gaussian)} ¦ \langle x_1x_2\rangle\langle x_3x_4\rangle+\langle x_1x_3\rangle\langle x_2x_4\rangle+\langle x_1x_4\rangle\langle x_2x_3\rangle;\ (2n-1)!! \text{ pairings} ¦
-206 ¦ Error function ¦ \operatorname{erf}x = [?] ¦ \dfrac{2}{\sqrt\pi}\int_0^xe^{-t^2}dt,\quad \operatorname{erf}(\infty)=1 ¦
-207 ¦ Integral of erf ¦ \displaystyle\int\operatorname{erf}x\,dx = [?] ¦ x\operatorname{erf}x+\dfrac{e^{-x^2}}{\sqrt\pi}+C ¦ e=x erf(x)+e^(-x^2)/sqrt(pi); c
-208 ¦ erfc asymptotics ¦ \operatorname{erfc}x \sim [?]\quad (x\to\infty) ¦ \dfrac{e^{-x^2}}{x\sqrt\pi}\left(1-\dfrac{1}{2x^2}+\cdots\right) ¦
-209 ¦ Two-term Gaussian ¦ \displaystyle\int_0^{\infty}e^{-ax^2-b/x^2}dx = [?] ¦ \dfrac12\sqrt{\dfrac{\pi}{a}}\,e^{-2\sqrt{ab}} ¦ e=sqrt(pi/a)/2*e^(-2sqrt(a b))
-210 ¦ Stretched exponential ¦ \displaystyle\int_0^{\infty}e^{-x^n}dx = [?] ¦ \Gamma\left(1+\tfrac1n\right) ¦ e=Gamma(1+1/n); v=n:1:4
-211 ¦ Convolution of Gaussians ¦ N(\mu_1,\sigma_1^2)*N(\mu_2,\sigma_2^2) = [?] ¦ N(\mu_1+\mu_2,\ \sigma_1^2+\sigma_2^2) ¦
-212 ¦ Laplace's method ¦ \displaystyle\int e^{Mf(x)}dx \approx [?]\quad (M\to\infty) ¦ \sqrt{\dfrac{2\pi}{M|f''(x_0)|}}\,e^{Mf(x_0)} ¦
-213 ¦ Gaussian over 1 + x² ¦ \displaystyle\int_{-\infty}^{\infty}\frac{e^{-x^2}}{1+x^2}dx = [?] ¦ \pi e\,\operatorname{erfc}(1) ¦ e=pi*e*erfc(1)
+^194 ¦ Half-line ¦ \displaystyle\int_0^{\infty}e^{-ax^2}dx = [?] ¦ \dfrac12\sqrt{\dfrac{\pi}{a}} ¦ e=sqrt(pi/a)/2
+^195 ¦ Second moment ¦ \displaystyle\int_{-\infty}^{\infty}x^2e^{-ax^2}dx = [?] ¦ \dfrac{1}{2a}\sqrt{\dfrac{\pi}{a}} ¦ e=sqrt(pi/a)/(2a)
+^196 ¦ Even moments ¦ \displaystyle\int_{-\infty}^{\infty}x^{2n}e^{-ax^2}dx = [?] ¦ \dfrac{(2n-1)!!}{(2a)^n}\sqrt{\dfrac{\pi}{a}} ¦ e=(2n-1)!!/(2a)^n*sqrt(pi/a); v=n:i1:5
+^197 ¦ Half-line odd moment ¦ \displaystyle\int_0^{\infty}xe^{-ax^2}dx = [?] ¦ \dfrac{1}{2a} ¦ e=1/(2a)
+^197 ¦ Half-line odd moments ¦ \displaystyle\int_0^{\infty}x^{2n+1}e^{-ax^2}dx = [?] ¦ \dfrac{n!}{2a^{n+1}} ¦ e=n!/(2a^(n+1)); v=n:i1:5
+^198 ¦ General moment ¦ \displaystyle\int_0^{\infty}x^ne^{-ax^2}dx = [?] ¦ \dfrac{\Gamma\left(\frac{n+1}{2}\right)}{2a^{(n+1)/2}} ¦ e=Gamma((n+1)/2)/(2a^((n+1)/2)); v=n:0.5:4
+^199 ¦ Completing the square ¦ \displaystyle\int_{-\infty}^{\infty}e^{-ax^2+bx+c}dx = [?] ¦ \sqrt{\dfrac{\pi}{a}}\,e^{\frac{b^2}{4a}+c} ¦ e=sqrt(pi/a)e^(b^2/(4a)+c)
+^200 ¦ Fourier transform of a Gaussian ¦ \displaystyle\int_{-\infty}^{\infty}e^{-ax^2}e^{-ikx}dx = [?] ¦ \sqrt{\dfrac{\pi}{a}}\,e^{-k^2/4a} ¦ e=sqrt(pi/a)e^(-k^2/(4a))
+^201 ¦ Gaussian cosine ¦ \displaystyle\int_{-\infty}^{\infty}e^{-x^2}\cos(2bx)\,dx = [?] ¦ \sqrt\pi\,e^{-b^2} ¦ e=sqrt(pi)e^(-b^2)
+^202 ¦ Fresnel-type ¦ \displaystyle\int_{-\infty}^{\infty}e^{iax^2}dx = [?]\quad (a>0) ¦ \sqrt{\dfrac{\pi}{a}}\,e^{i\pi/4} ¦
+^203 ¦ Multivariate Gaussian ¦ \displaystyle\int_{\mathbb R^n}e^{-\frac12\mathbf x^TA\mathbf x+\mathbf J^T\mathbf x}d^n\mathbf x = [?] ¦ \sqrt{\dfrac{(2\pi)^n}{\det A}}\,e^{\frac12\mathbf J^TA^{-1}\mathbf J} ¦
+^204 ¦ Normal distribution ¦ \langle(x-\mu)^4\rangle = [?]\ \text{for } N(\mu,\sigma^2) ¦ 3\sigma^4\quad\left(p(x)=\tfrac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/2\sigma^2}\right) ¦ e=3sigma^4
+^205 ¦ Wick / Isserlis ¦ \langle x_1x_2x_3x_4\rangle = [?]\ \text{(zero-mean Gaussian)} ¦ \langle x_1x_2\rangle\langle x_3x_4\rangle+\langle x_1x_3\rangle\langle x_2x_4\rangle+\langle x_1x_4\rangle\langle x_2x_3\rangle;\ (2n-1)!! \text{ pairings} ¦
+^206 ¦ Error function ¦ \operatorname{erf}x = [?] ¦ \dfrac{2}{\sqrt\pi}\int_0^xe^{-t^2}dt,\quad \operatorname{erf}(\infty)=1 ¦
+^207 ¦ Integral of erf ¦ \displaystyle\int\operatorname{erf}x\,dx = [?] ¦ x\operatorname{erf}x+\dfrac{e^{-x^2}}{\sqrt\pi}+C ¦ e=x erf(x)+e^(-x^2)/sqrt(pi); c
+^208 ¦ erfc asymptotics ¦ \operatorname{erfc}x \sim [?]\quad (x\to\infty) ¦ \dfrac{e^{-x^2}}{x\sqrt\pi}\left(1-\dfrac{1}{2x^2}+\cdots\right) ¦
+^209 ¦ Two-term Gaussian ¦ \displaystyle\int_0^{\infty}e^{-ax^2-b/x^2}dx = [?] ¦ \dfrac12\sqrt{\dfrac{\pi}{a}}\,e^{-2\sqrt{ab}} ¦ e=sqrt(pi/a)/2*e^(-2sqrt(a b))
+^210 ¦ Stretched exponential ¦ \displaystyle\int_0^{\infty}e^{-x^n}dx = [?] ¦ \Gamma\left(1+\tfrac1n\right) ¦ e=Gamma(1+1/n); v=n:1:4
+^211 ¦ Convolution of Gaussians ¦ N(\mu_1,\sigma_1^2)*N(\mu_2,\sigma_2^2) = [?] ¦ N(\mu_1+\mu_2,\ \sigma_1^2+\sigma_2^2) ¦
+^212 ¦ Laplace's method ¦ \displaystyle\int e^{Mf(x)}dx \approx [?]\quad (M\to\infty) ¦ \sqrt{\dfrac{2\pi}{M|f''(x_0)|}}\,e^{Mf(x_0)} ¦
+^213 ¦ Gaussian over 1 + x² ¦ \displaystyle\int_{-\infty}^{\infty}\frac{e^{-x^2}}{1+x^2}dx = [?] ¦ \pi e\,\operatorname{erfc}(1) ¦ e=pi*e*erfc(1)
 # Integrals | 3.6 Gamma Beta
 214 ¦ Gamma function ¦ \Gamma(s) = [?]\ \text{(definition)} ¦ \int_0^\infty x^{s-1}e^{-x}dx,\quad \Gamma(n+1)=n! ¦
 214 ¦ Gamma of integers ¦ \Gamma(n+1) = [?] ¦ n! ¦ e=n!; v=n:i1:8; ban=Gamma
 215 ¦ Recurrence ¦ \Gamma(s+1) = [?] ¦ s\,\Gamma(s) ¦ e=s Gamma(s); v=s:0.5:3; ban=Gammas+1
 216 ¦ Half-integer values ¦ \Gamma\left(\tfrac12\right) = [?] ¦ \sqrt\pi ¦ e=sqrt(pi); ban=Gamma
-216 ¦ Half-integer values ¦ \Gamma\left(\tfrac32\right) = [?] ¦ \dfrac{\sqrt\pi}{2} ¦ e=sqrt(pi)/2; ban=Gamma
-216 ¦ Half-integer values ¦ \Gamma\left(-\tfrac12\right) = [?] ¦ -2\sqrt\pi ¦ e=-2sqrt(pi); ban=Gamma
-217 ¦ Half-integer values ¦ \Gamma\left(n+\tfrac12\right) = [?] ¦ \dfrac{(2n)!}{4^nn!}\sqrt\pi=\dfrac{(2n-1)!!}{2^n}\sqrt\pi ¦ e=(2n)!/(4^n n!)*sqrt(pi); v=n:i1:6; ban=Gamma
-218 ¦ Reflection formula ¦ \Gamma(s)\Gamma(1-s) = [?] ¦ \dfrac{\pi}{\sin\pi s} ¦ e=pi/sin(pi s); v=s:0.1:0.9; ban=Gamma
-219 ¦ Legendre duplication ¦ \Gamma(s)\Gamma\left(s+\tfrac12\right) = [?] ¦ 2^{1-2s}\sqrt\pi\,\Gamma(2s) ¦ e=2^(1-2s)sqrt(pi)Gamma(2s); v=s:0.3:2; ban=Gammas+1/2,Gammas+0.5
-220 ¦ Beta function ¦ B(x,y)=\displaystyle\int_0^1t^{x-1}(1-t)^{y-1}dt = [?]\ \text{(in Gammas)} ¦ \dfrac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)} ¦ e=Gamma(x)Gamma(y)/Gamma(x+y); v=x:0.5:3,y:0.5:3
-221 ¦ Trig form of Beta ¦ \displaystyle\int_0^{\pi/2}\sin^{2a-1}\theta\cos^{2b-1}\theta\,d\theta = [?] ¦ \tfrac12B(a,b) ¦
-222 ¦ Beta on the half-line ¦ \displaystyle\int_0^\infty\frac{t^{x-1}}{(1+t)^{x+y}}dt = [?] ¦ B(x,y) ¦
-223 ¦ Mellin of 1/(1 + x) ¦ \displaystyle\int_0^\infty\frac{x^{s-1}}{1+x}dx = [?]\quad (0<s<1) ¦ \dfrac{\pi}{\sin\pi s} ¦ e=pi/sin(pi s); v=s:0.1:0.9
-224 ¦ Scaled Gamma ¦ \displaystyle\int_0^\infty x^{s-1}e^{-ax}dx = [?] ¦ \dfrac{\Gamma(s)}{a^s} ¦ e=Gamma(s)/a^s; v=s:0.5:3
-225 ¦ Powers of log ¦ \displaystyle\int_0^1x^m(\ln x)^n\,dx = [?] ¦ \dfrac{(-1)^nn!}{(m+1)^{n+1}} ¦ e=(-1)^n n!/(m+1)^(n+1); v=m:0.5:3,n:i1:5
+^216 ¦ Half-integer values ¦ \Gamma\left(\tfrac32\right) = [?] ¦ \dfrac{\sqrt\pi}{2} ¦ e=sqrt(pi)/2; ban=Gamma
+^216 ¦ Half-integer values ¦ \Gamma\left(-\tfrac12\right) = [?] ¦ -2\sqrt\pi ¦ e=-2sqrt(pi); ban=Gamma
+^217 ¦ Half-integer values ¦ \Gamma\left(n+\tfrac12\right) = [?] ¦ \dfrac{(2n)!}{4^nn!}\sqrt\pi=\dfrac{(2n-1)!!}{2^n}\sqrt\pi ¦ e=(2n)!/(4^n n!)*sqrt(pi); v=n:i1:6; ban=Gamma
+^218 ¦ Reflection formula ¦ \Gamma(s)\Gamma(1-s) = [?] ¦ \dfrac{\pi}{\sin\pi s} ¦ e=pi/sin(pi s); v=s:0.1:0.9; ban=Gamma
+^219 ¦ Legendre duplication ¦ \Gamma(s)\Gamma\left(s+\tfrac12\right) = [?] ¦ 2^{1-2s}\sqrt\pi\,\Gamma(2s) ¦ e=2^(1-2s)sqrt(pi)Gamma(2s); v=s:0.3:2; ban=Gammas+1/2,Gammas+0.5
+^220 ¦ Beta function ¦ B(x,y)=\displaystyle\int_0^1t^{x-1}(1-t)^{y-1}dt = [?]\ \text{(in Gammas)} ¦ \dfrac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)} ¦ e=Gamma(x)Gamma(y)/Gamma(x+y); v=x:0.5:3,y:0.5:3
+^221 ¦ Trig form of Beta ¦ \displaystyle\int_0^{\pi/2}\sin^{2a-1}\theta\cos^{2b-1}\theta\,d\theta = [?] ¦ \tfrac12B(a,b) ¦
+^222 ¦ Beta on the half-line ¦ \displaystyle\int_0^\infty\frac{t^{x-1}}{(1+t)^{x+y}}dt = [?] ¦ B(x,y) ¦
+^223 ¦ Mellin of 1/(1 + x) ¦ \displaystyle\int_0^\infty\frac{x^{s-1}}{1+x}dx = [?]\quad (0<s<1) ¦ \dfrac{\pi}{\sin\pi s} ¦ e=pi/sin(pi s); v=s:0.1:0.9
+^224 ¦ Scaled Gamma ¦ \displaystyle\int_0^\infty x^{s-1}e^{-ax}dx = [?] ¦ \dfrac{\Gamma(s)}{a^s} ¦ e=Gamma(s)/a^s; v=s:0.5:3
+^225 ¦ Powers of log ¦ \displaystyle\int_0^1x^m(\ln x)^n\,dx = [?] ¦ \dfrac{(-1)^nn!}{(m+1)^{n+1}} ¦ e=(-1)^n n!/(m+1)^(n+1); v=m:0.5:3,n:i1:5
 226 ¦ Beta for integers ¦ B(m+1,n+1)=\displaystyle\int_0^1t^m(1-t)^n\,dt = [?] ¦ \dfrac{m!\,n!}{(m+n+1)!} ¦ e=m! n!/(m+n+1)!; v=m:i1:6,n:i1:6
-227 ¦ Stirling ¦ n! \sim [?] ¦ \sqrt{2\pi n}\left(\dfrac{n}{e}\right)^n,\quad \ln n!=n\ln n-n+\tfrac12\ln(2\pi n)+O(1/n) ¦
-228 ¦ Weierstrass product ¦ \dfrac{1}{\Gamma(z)} = [?] ¦ ze^{\gamma z}\prod_{n\ge1}\left(1+\dfrac zn\right)e^{-z/n} ¦
-229 ¦ Digamma ¦ \psi(1) = [?]\quad (\psi=\Gamma'/\Gamma) ¦ -\gamma ¦ e=-gamma
-229 ¦ Digamma ¦ \psi(n+1) = [?] ¦ H_n-\gamma ¦
-230 ¦ Unit n-ball ¦ V_n = [?] ¦ \dfrac{\pi^{n/2}}{\Gamma\left(\frac n2+1\right)} ¦ e=pi^(n/2)/Gamma(n/2+1); v=n:i1:8
-230 ¦ Unit sphere in ℝⁿ ¦ S_{n-1} = [?] ¦ \dfrac{2\pi^{n/2}}{\Gamma(n/2)} ¦ e=2pi^(n/2)/Gamma(n/2); v=n:i1:8
-231 ¦ Log form of Gamma ¦ \displaystyle\int_0^1\left(\ln\frac1x\right)^{s-1}dx = [?] ¦ \Gamma(s) ¦ e=Gamma(s); v=s:0.5:3
-232 ¦ Gamma minimum ¦ \text{Minimum of } \Gamma(x) \text{ on } x>0 ¦ x\approx1.4616,\quad \Gamma\approx0.8856 ¦
+^227 ¦ Stirling ¦ n! \sim [?] ¦ \sqrt{2\pi n}\left(\dfrac{n}{e}\right)^n,\quad \ln n!=n\ln n-n+\tfrac12\ln(2\pi n)+O(1/n) ¦
+^228 ¦ Weierstrass product ¦ \dfrac{1}{\Gamma(z)} = [?] ¦ ze^{\gamma z}\prod_{n\ge1}\left(1+\dfrac zn\right)e^{-z/n} ¦
+^229 ¦ Digamma ¦ \psi(1) = [?]\quad (\psi=\Gamma'/\Gamma) ¦ -\gamma ¦ e=-gamma
+^229 ¦ Digamma ¦ \psi(n+1) = [?] ¦ H_n-\gamma ¦
+^230 ¦ Unit n-ball ¦ V_n = [?] ¦ \dfrac{\pi^{n/2}}{\Gamma\left(\frac n2+1\right)} ¦ e=pi^(n/2)/Gamma(n/2+1); v=n:i1:8
+^230 ¦ Unit sphere in ℝⁿ ¦ S_{n-1} = [?] ¦ \dfrac{2\pi^{n/2}}{\Gamma(n/2)} ¦ e=2pi^(n/2)/Gamma(n/2); v=n:i1:8
+^231 ¦ Log form of Gamma ¦ \displaystyle\int_0^1\left(\ln\frac1x\right)^{s-1}dx = [?] ¦ \Gamma(s) ¦ e=Gamma(s); v=s:0.5:3
+^232 ¦ Gamma minimum ¦ \text{Minimum of } \Gamma(x) \text{ on } x>0 ¦ x\approx1.4616,\quad \Gamma\approx0.8856 ¦
 # Integrals | 3.7 Special Definite
-233 ¦ Dirichlet integral ¦ \displaystyle\int_0^\infty\frac{\sin x}{x}dx = [?] ¦ \dfrac{\pi}{2} ¦ e=pi/2
-234 ¦ Scaled Dirichlet ¦ \displaystyle\int_0^\infty\frac{\sin ax}{x}dx = [?] ¦ \dfrac{\pi}{2}\operatorname{sgn}a ¦ e=pi/2*sgn(a); v=a:-2:2
-234 ¦ sin² over x² ¦ \displaystyle\int_0^\infty\frac{\sin^2x}{x^2}dx = [?] ¦ \dfrac{\pi}{2} ¦ e=pi/2
-235 ¦ Damped Dirichlet ¦ \displaystyle\int_0^\infty\frac{\sin x}{x}e^{-ax}dx = [?] ¦ \arctan\dfrac1a ¦ e=arctan(1/a)
-236 ¦ Fresnel integrals ¦ \displaystyle\int_0^\infty\sin x^2\,dx=\int_0^\infty\cos x^2\,dx = [?] ¦ \dfrac12\sqrt{\dfrac{\pi}{2}} ¦ e=sqrt(pi/2)/2
+^233 ¦ Dirichlet integral ¦ \displaystyle\int_0^\infty\frac{\sin x}{x}dx = [?] ¦ \dfrac{\pi}{2} ¦ e=pi/2
+^234 ¦ Scaled Dirichlet ¦ \displaystyle\int_0^\infty\frac{\sin ax}{x}dx = [?] ¦ \dfrac{\pi}{2}\operatorname{sgn}a ¦ e=pi/2*sgn(a); v=a:-2:2
+^234 ¦ sin² over x² ¦ \displaystyle\int_0^\infty\frac{\sin^2x}{x^2}dx = [?] ¦ \dfrac{\pi}{2} ¦ e=pi/2
+^235 ¦ Damped Dirichlet ¦ \displaystyle\int_0^\infty\frac{\sin x}{x}e^{-ax}dx = [?] ¦ \arctan\dfrac1a ¦ e=arctan(1/a)
+^236 ¦ Fresnel integrals ¦ \displaystyle\int_0^\infty\sin x^2\,dx=\int_0^\infty\cos x^2\,dx = [?] ¦ \dfrac12\sqrt{\dfrac{\pi}{2}} ¦ e=sqrt(pi/2)/2
 237 ¦ Log sine ¦ \displaystyle\int_0^{\pi/2}\ln\sin x\,dx = [?] ¦ -\dfrac{\pi}{2}\ln2 ¦ e=-pi/2*ln(2)
-238 ¦ Bose integral ¦ \displaystyle\int_0^\infty\frac{x^{s-1}}{e^x-1}dx = [?] ¦ \Gamma(s)\zeta(s) ¦ e=Gamma(s)zeta(s); v=s:2:4
-239 ¦ Planck integral ¦ \displaystyle\int_0^\infty\frac{x^3}{e^x-1}dx = [?] ¦ \dfrac{\pi^4}{15} ¦ e=pi^4/15; ban=zeta,Gamma
-239 ¦ Bose, s = 2 ¦ \displaystyle\int_0^\infty\frac{x}{e^x-1}dx = [?] ¦ \dfrac{\pi^2}{6} ¦ e=pi^2/6; ban=zeta,Gamma
-240 ¦ Fermi integral ¦ \displaystyle\int_0^\infty\frac{x^{s-1}}{e^x+1}dx = [?] ¦ (1-2^{1-s})\Gamma(s)\zeta(s)=\Gamma(s)\eta(s) ¦ e=(1-2^(1-s))Gamma(s)zeta(s); v=s:2:4
-240 ¦ Fermi, s = 2 ¦ \displaystyle\int_0^\infty\frac{x}{e^x+1}dx = [?] ¦ \dfrac{\pi^2}{12} ¦ e=pi^2/12; ban=zeta,Gamma
-241 ¦ Frullani ¦ \displaystyle\int_0^\infty\frac{f(ax)-f(bx)}{x}dx = [?] ¦ \big(f(0)-f(\infty)\big)\ln\dfrac ba ¦
-242 ¦ 1/(1 + xⁿ) ¦ \displaystyle\int_0^\infty\frac{dx}{1+x^n} = [?] ¦ \dfrac{\pi/n}{\sin(\pi/n)} ¦ e=(pi/n)/sin(pi/n); v=n:2:5
-243 ¦ Laplace's integral ¦ \displaystyle\int_0^\infty\frac{\cos ax}{1+x^2}dx = [?] ¦ \dfrac{\pi}{2}e^{-|a|} ¦ e=pi/2*e^(-abs(a)); v=a:-2:2
-244 ¦ Damped sine ¦ \displaystyle\int_0^\infty e^{-ax}\sin bx\,dx = [?] ¦ \dfrac{b}{a^2+b^2} ¦ e=b/(a^2+b^2)
-244 ¦ Damped cosine ¦ \displaystyle\int_0^\infty e^{-ax}\cos bx\,dx = [?] ¦ \dfrac{a}{a^2+b^2} ¦ e=a/(a^2+b^2)
-245 ¦ Log integrals ¦ \displaystyle\int_0^1\frac{\ln x}{1-x}dx = [?] ¦ -\dfrac{\pi^2}{6} ¦ e=-pi^2/6; ban=zeta
-245 ¦ Log integrals ¦ \displaystyle\int_0^1\frac{\ln(1+x)}{x}dx = [?] ¦ \dfrac{\pi^2}{12} ¦ e=pi^2/12; ban=zeta
+^238 ¦ Bose integral ¦ \displaystyle\int_0^\infty\frac{x^{s-1}}{e^x-1}dx = [?] ¦ \Gamma(s)\zeta(s) ¦ e=Gamma(s)zeta(s); v=s:2:4
+^239 ¦ Planck integral ¦ \displaystyle\int_0^\infty\frac{x^3}{e^x-1}dx = [?] ¦ \dfrac{\pi^4}{15} ¦ e=pi^4/15; ban=zeta,Gamma
+^239 ¦ Bose, s = 2 ¦ \displaystyle\int_0^\infty\frac{x}{e^x-1}dx = [?] ¦ \dfrac{\pi^2}{6} ¦ e=pi^2/6; ban=zeta,Gamma
+^240 ¦ Fermi integral ¦ \displaystyle\int_0^\infty\frac{x^{s-1}}{e^x+1}dx = [?] ¦ (1-2^{1-s})\Gamma(s)\zeta(s)=\Gamma(s)\eta(s) ¦ e=(1-2^(1-s))Gamma(s)zeta(s); v=s:2:4
+^240 ¦ Fermi, s = 2 ¦ \displaystyle\int_0^\infty\frac{x}{e^x+1}dx = [?] ¦ \dfrac{\pi^2}{12} ¦ e=pi^2/12; ban=zeta,Gamma
+^241 ¦ Frullani ¦ \displaystyle\int_0^\infty\frac{f(ax)-f(bx)}{x}dx = [?] ¦ \big(f(0)-f(\infty)\big)\ln\dfrac ba ¦
+^242 ¦ 1/(1 + xⁿ) ¦ \displaystyle\int_0^\infty\frac{dx}{1+x^n} = [?] ¦ \dfrac{\pi/n}{\sin(\pi/n)} ¦ e=(pi/n)/sin(pi/n); v=n:2:5
+^243 ¦ Laplace's integral ¦ \displaystyle\int_0^\infty\frac{\cos ax}{1+x^2}dx = [?] ¦ \dfrac{\pi}{2}e^{-|a|} ¦ e=pi/2*e^(-abs(a)); v=a:-2:2
+^244 ¦ Damped sine ¦ \displaystyle\int_0^\infty e^{-ax}\sin bx\,dx = [?] ¦ \dfrac{b}{a^2+b^2} ¦ e=b/(a^2+b^2)
+^244 ¦ Damped cosine ¦ \displaystyle\int_0^\infty e^{-ax}\cos bx\,dx = [?] ¦ \dfrac{a}{a^2+b^2} ¦ e=a/(a^2+b^2)
+^245 ¦ Log integrals ¦ \displaystyle\int_0^1\frac{\ln x}{1-x}dx = [?] ¦ -\dfrac{\pi^2}{6} ¦ e=-pi^2/6; ban=zeta
+^245 ¦ Log integrals ¦ \displaystyle\int_0^1\frac{\ln(1+x)}{x}dx = [?] ¦ \dfrac{\pi^2}{12} ¦ e=pi^2/12; ban=zeta
 246 ¦ Serret's integral ¦ \displaystyle\int_0^1\frac{\ln(1+x)}{1+x^2}dx = [?] ¦ \dfrac{\pi}{8}\ln2 ¦ e=pi/8*ln(2)
 247 ¦ Log over 1 + x² ¦ \displaystyle\int_0^\infty\frac{\ln x}{1+x^2}dx = [?] ¦ 0 ¦ e=0
-248 ¦ Frullani-type ¦ \displaystyle\int_0^1\frac{x-1}{\ln x}dx = [?] ¦ \ln2 ¦ e=ln(2)
-249 ¦ Euler–Mascheroni integral ¦ \displaystyle\int_0^\infty e^{-x}\ln x\,dx = [?] ¦ -\gamma ¦ e=-gamma
-250 ¦ Sophomore's dream ¦ \displaystyle\int_0^1x^{-x}dx = [?],\quad \int_0^1x^x\,dx=\ ? ¦ \sum_{n\ge1}n^{-n},\quad \sum_{n\ge1}(-1)^{n+1}n^{-n} ¦
-251 ¦ Raabe ¦ \displaystyle\int_0^1\ln\Gamma(x)\,dx = [?] ¦ \tfrac12\ln(2\pi) ¦ e=ln(2pi)/2; ban=Gamma
-252 ¦ Catalan's constant ¦ G = [?] ¦ \sum_{n\ge0}\dfrac{(-1)^n}{(2n+1)^2}=\int_0^1\dfrac{\arctan x}{x}dx\approx0.9160;\ \int_0^{\pi/4}\ln\tan x\,dx=-G ¦
-253 ¦ Poisson's integral ¦ \displaystyle\int_0^\pi\ln(1-2a\cos x+a^2)\,dx = [?] ¦ 0\ (|a|<1),\quad 2\pi\ln|a|\ (|a|>1) ¦
-254 ¦ Bessel integral ¦ \displaystyle\int_0^{2\pi}e^{a\cos\theta}d\theta = [?] ¦ 2\pi I_0(a) ¦
-255 ¦ sech ¦ \displaystyle\int_{-\infty}^{\infty}\operatorname{sech}x\,dx = [?] ¦ \pi ¦ e=pi
-255 ¦ sech² ¦ \displaystyle\int_{-\infty}^{\infty}\operatorname{sech}^2x\,dx = [?] ¦ 2 ¦ e=2
-256 ¦ Ahmed's integral ¦ \displaystyle\int_0^1\frac{\arctan\sqrt{x^2+2}}{(x^2+1)\sqrt{x^2+2}}dx = [?] ¦ \dfrac{5\pi^2}{96} ¦ e=5pi^2/96
-257 ¦ Borwein integrals ¦ \displaystyle\int_0^\infty\prod_{k=0}^n\frac{\sin(x/(2k+1))}{x/(2k+1)}dx=\frac\pi2\ \text{holds until?} ¦ n=0,\dots,6 \ (\text{up to } 1/13),\ \text{fails once } 1/15 \text{ is included} ¦
-258 ¦ Mellin of cosine ¦ \displaystyle\int_0^\infty x^{s-1}\cos x\,dx = [?]\quad (0<s<1) ¦ \Gamma(s)\cos\dfrac{\pi s}{2} ¦ e=Gamma(s)cos(pi s/2); v=s:0.1:0.9
-258 ¦ Mellin of sine ¦ \displaystyle\int_0^\infty x^{s-1}\sin x\,dx = [?]\quad (0<s<1) ¦ \Gamma(s)\sin\dfrac{\pi s}{2} ¦ e=Gamma(s)sin(pi s/2); v=s:0.1:0.9
-259 ¦ Arcsine integrals ¦ \displaystyle\int_0^1\frac{dx}{\sqrt{x(1-x)}} = [?] ¦ \pi ¦ e=pi
-259 ¦ Arcsine integrals ¦ \displaystyle\int_0^1\sqrt{x(1-x)}\,dx = [?] ¦ \dfrac{\pi}{8} ¦ e=pi/8
+^248 ¦ Frullani-type ¦ \displaystyle\int_0^1\frac{x-1}{\ln x}dx = [?] ¦ \ln2 ¦ e=ln(2)
+^249 ¦ Euler–Mascheroni integral ¦ \displaystyle\int_0^\infty e^{-x}\ln x\,dx = [?] ¦ -\gamma ¦ e=-gamma
+^250 ¦ Sophomore's dream ¦ \displaystyle\int_0^1x^{-x}dx = [?],\quad \int_0^1x^x\,dx=\ ? ¦ \sum_{n\ge1}n^{-n},\quad \sum_{n\ge1}(-1)^{n+1}n^{-n} ¦
+^251 ¦ Raabe ¦ \displaystyle\int_0^1\ln\Gamma(x)\,dx = [?] ¦ \tfrac12\ln(2\pi) ¦ e=ln(2pi)/2; ban=Gamma
+^252 ¦ Catalan's constant ¦ G = [?] ¦ \sum_{n\ge0}\dfrac{(-1)^n}{(2n+1)^2}=\int_0^1\dfrac{\arctan x}{x}dx\approx0.9160;\ \int_0^{\pi/4}\ln\tan x\,dx=-G ¦
+^253 ¦ Poisson's integral ¦ \displaystyle\int_0^\pi\ln(1-2a\cos x+a^2)\,dx = [?] ¦ 0\ (|a|<1),\quad 2\pi\ln|a|\ (|a|>1) ¦
+^254 ¦ Bessel integral ¦ \displaystyle\int_0^{2\pi}e^{a\cos\theta}d\theta = [?] ¦ 2\pi I_0(a) ¦
+^255 ¦ sech ¦ \displaystyle\int_{-\infty}^{\infty}\operatorname{sech}x\,dx = [?] ¦ \pi ¦ e=pi
+^255 ¦ sech² ¦ \displaystyle\int_{-\infty}^{\infty}\operatorname{sech}^2x\,dx = [?] ¦ 2 ¦ e=2
+^256 ¦ Ahmed's integral ¦ \displaystyle\int_0^1\frac{\arctan\sqrt{x^2+2}}{(x^2+1)\sqrt{x^2+2}}dx = [?] ¦ \dfrac{5\pi^2}{96} ¦ e=5pi^2/96
+^257 ¦ Borwein integrals ¦ \displaystyle\int_0^\infty\prod_{k=0}^n\frac{\sin(x/(2k+1))}{x/(2k+1)}dx=\frac\pi2\ \text{holds until?} ¦ n=0,\dots,6 \ (\text{up to } 1/13),\ \text{fails once } 1/15 \text{ is included} ¦
+^258 ¦ Mellin of cosine ¦ \displaystyle\int_0^\infty x^{s-1}\cos x\,dx = [?]\quad (0<s<1) ¦ \Gamma(s)\cos\dfrac{\pi s}{2} ¦ e=Gamma(s)cos(pi s/2); v=s:0.1:0.9
+^258 ¦ Mellin of sine ¦ \displaystyle\int_0^\infty x^{s-1}\sin x\,dx = [?]\quad (0<s<1) ¦ \Gamma(s)\sin\dfrac{\pi s}{2} ¦ e=Gamma(s)sin(pi s/2); v=s:0.1:0.9
+^259 ¦ Arcsine integrals ¦ \displaystyle\int_0^1\frac{dx}{\sqrt{x(1-x)}} = [?] ¦ \pi ¦ e=pi
+^259 ¦ Arcsine integrals ¦ \displaystyle\int_0^1\sqrt{x(1-x)}\,dx = [?] ¦ \dfrac{\pi}{8} ¦ e=pi/8
 # Integrals | 3.8 Contour
-260 ¦ Residue theorem ¦ \displaystyle\oint_Cf(z)\,dz = [?] ¦ 2\pi i\sum\operatorname{Res}\ \text{(poles inside, anticlockwise)} ¦
-261 ¦ Simple pole ¦ \operatorname{Res}_af = [?] ¦ \lim_{z\to a}(z-a)f(z);\quad f=g/h:\ \dfrac{g(a)}{h'(a)} ¦
-262 ¦ Pole of order m ¦ \operatorname{Res}_af = [?] ¦ \dfrac{1}{(m-1)!}\lim_{z\to a}\dfrac{d^{m-1}}{dz^{m-1}}\left[(z-a)^mf(z)\right] ¦
-263 ¦ Cauchy's integral formula ¦ f^{(n)}(a) = [?] ¦ \dfrac{n!}{2\pi i}\oint\dfrac{f(z)}{(z-a)^{n+1}}dz ¦
-264 ¦ Jordan's lemma ¦ \text{If } f\to0 \text{ on large arcs, then } \int_{C_R}f(z)e^{iaz}dz\to\ [?]\ (a>0) ¦ 0,\ \text{with } C_R \text{ the upper semicircle} ¦
-265 ¦ Contour example ¦ \displaystyle\int_{-\infty}^{\infty}\frac{dx}{1+x^2} = [?] ¦ \pi\ \ (2\pi i\cdot\operatorname{Res}_{z=i}=2\pi i\cdot\tfrac{1}{2i}) ¦ e=pi
-266 ¦ Trig integrals over [0, 2π] ¦ z=e^{i\theta}:\quad \cos\theta=[?],\ \sin\theta=\ ?,\ d\theta=\ ? ¦ \dfrac{z+z^{-1}}{2},\quad \dfrac{z-z^{-1}}{2i},\quad \dfrac{dz}{iz} ¦
-267 ¦ Keyhole contour ¦ \text{Used for? Edge factor?} ¦ \int_0^\infty x^{s-1}R(x)\,dx \text{ and integrals with } \ln x;\ \text{edges differ by } e^{2\pi i(s-1)} ¦
-268 ¦ Indented contour ¦ \text{Small semicircle round a simple pole contributes } [?] ¦ \mp\pi i\operatorname{Res}\ \text{(half a residue)} ¦
-269 ¦ Sokhotski–Plemelj ¦ \dfrac{1}{x\pm i\epsilon} \to [?] ¦ \mathcal P\dfrac1x\mp i\pi\delta(x) ¦
-270 ¦ Summing with residues ¦ \displaystyle\sum_{n=-\infty}^{\infty}f(n) = [?] ¦ -\sum_{\text{poles of } f}\operatorname{Res}\left[\pi\cot(\pi z)f(z)\right] ¦
-271 ¦ Argument principle ¦ \dfrac{1}{2\pi i}\displaystyle\oint\frac{f'}{f}dz = [?] ¦ Z-P\ \text{(zeros minus poles inside)} ¦
+^260 ¦ Residue theorem ¦ \displaystyle\oint_Cf(z)\,dz = [?] ¦ 2\pi i\sum\operatorname{Res}\ \text{(poles inside, anticlockwise)} ¦
+^261 ¦ Simple pole ¦ \operatorname{Res}_af = [?] ¦ \lim_{z\to a}(z-a)f(z);\quad f=g/h:\ \dfrac{g(a)}{h'(a)} ¦
+^262 ¦ Pole of order m ¦ \operatorname{Res}_af = [?] ¦ \dfrac{1}{(m-1)!}\lim_{z\to a}\dfrac{d^{m-1}}{dz^{m-1}}\left[(z-a)^mf(z)\right] ¦
+^263 ¦ Cauchy's integral formula ¦ f^{(n)}(a) = [?] ¦ \dfrac{n!}{2\pi i}\oint\dfrac{f(z)}{(z-a)^{n+1}}dz ¦
+^264 ¦ Jordan's lemma ¦ \text{If } f\to0 \text{ on large arcs, then } \int_{C_R}f(z)e^{iaz}dz\to\ [?]\ (a>0) ¦ 0,\ \text{with } C_R \text{ the upper semicircle} ¦
+^265 ¦ Contour example ¦ \displaystyle\int_{-\infty}^{\infty}\frac{dx}{1+x^2} = [?] ¦ \pi\ \ (2\pi i\cdot\operatorname{Res}_{z=i}=2\pi i\cdot\tfrac{1}{2i}) ¦ e=pi
+^266 ¦ Trig integrals over [0, 2π] ¦ z=e^{i\theta}:\quad \cos\theta=[?],\ \sin\theta=\ ?,\ d\theta=\ ? ¦ \dfrac{z+z^{-1}}{2},\quad \dfrac{z-z^{-1}}{2i},\quad \dfrac{dz}{iz} ¦
+^267 ¦ Keyhole contour ¦ \text{Used for? Edge factor?} ¦ \int_0^\infty x^{s-1}R(x)\,dx \text{ and integrals with } \ln x;\ \text{edges differ by } e^{2\pi i(s-1)} ¦
+^268 ¦ Indented contour ¦ \text{Small semicircle round a simple pole contributes } [?] ¦ \mp\pi i\operatorname{Res}\ \text{(half a residue)} ¦
+^269 ¦ Sokhotski–Plemelj ¦ \dfrac{1}{x\pm i\epsilon} \to [?] ¦ \mathcal P\dfrac1x\mp i\pi\delta(x) ¦
+^270 ¦ Summing with residues ¦ \displaystyle\sum_{n=-\infty}^{\infty}f(n) = [?] ¦ -\sum_{\text{poles of } f}\operatorname{Res}\left[\pi\cot(\pi z)f(z)\right] ¦
+^271 ¦ Argument principle ¦ \dfrac{1}{2\pi i}\displaystyle\oint\frac{f'}{f}dz = [?] ¦ Z-P\ \text{(zeros minus poles inside)} ¦
 # Integrals | 3.9 Multivariable
-272 ¦ Volume elements ¦ \text{Polar, cylindrical, spherical} ¦ r\,dr\,d\theta;\quad \rho\,d\rho\,d\phi\,dz;\quad r^2\sin\theta\,dr\,d\theta\,d\phi ¦
-273 ¦ Total solid angle ¦ \displaystyle\int d\Omega = [?] ¦ 4\pi ¦ e=4pi
-273 ¦ Angular average ¦ \langle\cos^2\theta\rangle_{\text{sphere}} = [?] ¦ \tfrac13 ¦ e=1/3
-274 ¦ Divergence theorem ¦ \displaystyle\int_V\nabla\cdot\mathbf F\,dV = [?] ¦ \oint_{\partial V}\mathbf F\cdot d\mathbf S ¦
-275 ¦ Stokes' theorem ¦ \displaystyle\int_S(\nabla\times\mathbf F)\cdot d\mathbf S = [?] ¦ \oint_{\partial S}\mathbf F\cdot d\mathbf r ¦
-276 ¦ Green's theorem ¦ \displaystyle\oint_C(L\,dx+M\,dy) = [?] ¦ \iint_D\left(\dfrac{\partial M}{\partial x}-\dfrac{\partial L}{\partial y}\right)dA;\quad \text{area}=\tfrac12\oint(x\,dy-y\,dx) ¦
-277 ¦ Yukawa Fourier transform ¦ \displaystyle\int\frac{e^{-\mu r}}{r}e^{-i\mathbf k\cdot\mathbf r}d^3r = [?] ¦ \dfrac{4\pi}{k^2+\mu^2} ¦ e=4pi/(k^2+mu^2)
-278 ¦ Angular average ¦ \displaystyle\int e^{i\mathbf k\cdot\mathbf r}d\Omega = [?] ¦ 4\pi\dfrac{\sin kr}{kr} ¦ e=4pi sin(k r)/(k r)
-279 ¦ Moment of inertia ¦ \text{Uniform solid sphere: } I = [?] ¦ \tfrac25MR^2 ¦ e=2/5*M R^2
-279 ¦ Moment of inertia ¦ \text{Thin spherical shell: } I = [?] ¦ \tfrac23MR^2 ¦ e=2/3*M R^2
-279 ¦ Moment of inertia ¦ \text{Rod about its centre: } I = [?] ¦ \tfrac{1}{12}ML^2 ¦ e=M L^2/12
-280 ¦ Pappus' theorems ¦ \text{Volume and surface of revolution} ¦ V=2\pi\bar d\cdot A,\quad S=2\pi\bar d\cdot L\ \ (\bar d=\text{centroid distance from axis}) ¦
+^272 ¦ Volume elements ¦ \text{Polar, cylindrical, spherical} ¦ r\,dr\,d\theta;\quad \rho\,d\rho\,d\phi\,dz;\quad r^2\sin\theta\,dr\,d\theta\,d\phi ¦
+^273 ¦ Total solid angle ¦ \displaystyle\int d\Omega = [?] ¦ 4\pi ¦ e=4pi
+^273 ¦ Angular average ¦ \langle\cos^2\theta\rangle_{\text{sphere}} = [?] ¦ \tfrac13 ¦ e=1/3
+^274 ¦ Divergence theorem ¦ \displaystyle\int_V\nabla\cdot\mathbf F\,dV = [?] ¦ \oint_{\partial V}\mathbf F\cdot d\mathbf S ¦
+^275 ¦ Stokes' theorem ¦ \displaystyle\int_S(\nabla\times\mathbf F)\cdot d\mathbf S = [?] ¦ \oint_{\partial S}\mathbf F\cdot d\mathbf r ¦
+^276 ¦ Green's theorem ¦ \displaystyle\oint_C(L\,dx+M\,dy) = [?] ¦ \iint_D\left(\dfrac{\partial M}{\partial x}-\dfrac{\partial L}{\partial y}\right)dA;\quad \text{area}=\tfrac12\oint(x\,dy-y\,dx) ¦
+^277 ¦ Yukawa Fourier transform ¦ \displaystyle\int\frac{e^{-\mu r}}{r}e^{-i\mathbf k\cdot\mathbf r}d^3r = [?] ¦ \dfrac{4\pi}{k^2+\mu^2} ¦ e=4pi/(k^2+mu^2)
+^278 ¦ Angular average ¦ \displaystyle\int e^{i\mathbf k\cdot\mathbf r}d\Omega = [?] ¦ 4\pi\dfrac{\sin kr}{kr} ¦ e=4pi sin(k r)/(k r)
+^279 ¦ Moment of inertia ¦ \text{Uniform solid sphere: } I = [?] ¦ \tfrac25MR^2 ¦ e=2/5*M R^2
+^279 ¦ Moment of inertia ¦ \text{Thin spherical shell: } I = [?] ¦ \tfrac23MR^2 ¦ e=2/3*M R^2
+^279 ¦ Moment of inertia ¦ \text{Rod about its centre: } I = [?] ¦ \tfrac{1}{12}ML^2 ¦ e=M L^2/12
+^280 ¦ Pappus' theorems ¦ \text{Volume and surface of revolution} ¦ V=2\pi\bar d\cdot A,\quad S=2\pi\bar d\cdot L\ \ (\bar d=\text{centroid distance from axis}) ¦
 # Integrals | 3.10 Delta Fourier
-281 ¦ Dirac delta ¦ \displaystyle\int f(x)\delta(x-a)\,dx = [?],\quad \delta(ax)=\ ? ¦ f(a),\quad \dfrac{\delta(x)}{|a|} ¦
-282 ¦ Delta composition ¦ \delta(g(x)) = [?] ¦ \sum_i\dfrac{\delta(x-x_i)}{|g'(x_i)|}\ \text{(simple roots } x_i) ¦
-283 ¦ Delta derivative ¦ \displaystyle\int f(x)\delta'(x)\,dx = [?],\quad x\delta(x)=\ ? ¦ -f'(0),\quad 0 ¦
-284 ¦ Fourier representation ¦ \delta(x) = [?] ¦ \dfrac{1}{2\pi}\int_{-\infty}^{\infty}e^{ikx}dk ¦
-285 ¦ Fourier convention ¦ \hat f(k)=\int f(x)e^{-ikx}dx:\quad f(x) = [?],\quad \widehat{f'}=\ ? ¦ \dfrac{1}{2\pi}\int\hat f(k)e^{ikx}dk,\quad ik\hat f ¦
-286 ¦ Convolution theorem ¦ \widehat{f*g} = [?] ¦ \hat f\,\hat g,\quad (f*g)(x)=\int f(y)g(x-y)\,dy ¦
-287 ¦ Parseval / Plancherel ¦ \displaystyle\int|f(x)|^2dx = [?] ¦ \dfrac{1}{2\pi}\int|\hat f(k)|^2dk ¦
-288 ¦ Box transform ¦ \mathbf 1_{|x|<a} \to [?] ¦ \dfrac{2\sin ka}{k} ¦ e=2sin(k a)/k
-288 ¦ Exponential transform ¦ e^{-a|x|} \to [?] ¦ \dfrac{2a}{a^2+k^2} ¦ e=2a/(a^2+k^2)
-288 ¦ Constant transform ¦ 1 \to [?] ¦ 2\pi\delta(k) ¦
-289 ¦ Poisson summation ¦ \displaystyle\sum_{n\in\mathbb Z}f(n) = [?] ¦ \sum_{m\in\mathbb Z}\hat f(2\pi m) ¦
-290 ¦ Uncertainty ¦ \Delta x\,\Delta k \ge [?] ¦ \tfrac12,\ \text{equality only for Gaussians} ¦ e=1/2
+^281 ¦ Dirac delta ¦ \displaystyle\int f(x)\delta(x-a)\,dx = [?],\quad \delta(ax)=\ ? ¦ f(a),\quad \dfrac{\delta(x)}{|a|} ¦
+^282 ¦ Delta composition ¦ \delta(g(x)) = [?] ¦ \sum_i\dfrac{\delta(x-x_i)}{|g'(x_i)|}\ \text{(simple roots } x_i) ¦
+^283 ¦ Delta derivative ¦ \displaystyle\int f(x)\delta'(x)\,dx = [?],\quad x\delta(x)=\ ? ¦ -f'(0),\quad 0 ¦
+^284 ¦ Fourier representation ¦ \delta(x) = [?] ¦ \dfrac{1}{2\pi}\int_{-\infty}^{\infty}e^{ikx}dk ¦
+^285 ¦ Fourier convention ¦ \hat f(k)=\int f(x)e^{-ikx}dx:\quad f(x) = [?],\quad \widehat{f'}=\ ? ¦ \dfrac{1}{2\pi}\int\hat f(k)e^{ikx}dk,\quad ik\hat f ¦
+^286 ¦ Convolution theorem ¦ \widehat{f*g} = [?] ¦ \hat f\,\hat g,\quad (f*g)(x)=\int f(y)g(x-y)\,dy ¦
+^287 ¦ Parseval / Plancherel ¦ \displaystyle\int|f(x)|^2dx = [?] ¦ \dfrac{1}{2\pi}\int|\hat f(k)|^2dk ¦
+^288 ¦ Box transform ¦ \mathbf 1_{|x|<a} \to [?] ¦ \dfrac{2\sin ka}{k} ¦ e=2sin(k a)/k
+^288 ¦ Exponential transform ¦ e^{-a|x|} \to [?] ¦ \dfrac{2a}{a^2+k^2} ¦ e=2a/(a^2+k^2)
+^288 ¦ Constant transform ¦ 1 \to [?] ¦ 2\pi\delta(k) ¦
+^289 ¦ Poisson summation ¦ \displaystyle\sum_{n\in\mathbb Z}f(n) = [?] ¦ \sum_{m\in\mathbb Z}\hat f(2\pi m) ¦
+^290 ¦ Uncertainty ¦ \Delta x\,\Delta k \ge [?] ¦ \tfrac12,\ \text{equality only for Gaussians} ¦ e=1/2
 # Integrals | 3.11 Laplace Transforms
-291 ¦ Definition ¦ \mathcal L\{f\}(s) = [?] ¦ \int_0^\infty f(t)e^{-st}dt ¦
-291 ¦ Constant ¦ \mathcal L\{1\} = [?] ¦ \dfrac1s ¦ e=1/s
-291 ¦ Powers ¦ \mathcal L\{t^n\} = [?] ¦ \dfrac{n!}{s^{n+1}} ¦ e=n!/s^(n+1); v=n:i1:6
-292 ¦ Exponential ¦ \mathcal L\{e^{at}\} = [?] ¦ \dfrac{1}{s-a} ¦ e=1/(s-a); v=s:3:5,a:0.5:2
-292 ¦ Sine ¦ \mathcal L\{\sin\omega t\} = [?] ¦ \dfrac{\omega}{s^2+\omega^2} ¦ e=omega/(s^2+omega^2)
-292 ¦ Cosine ¦ \mathcal L\{\cos\omega t\} = [?] ¦ \dfrac{s}{s^2+\omega^2} ¦ e=s/(s^2+omega^2)
-293 ¦ Derivatives ¦ \mathcal L\{f'\} = [?],\quad \mathcal L\{f''\}=\ ? ¦ sF(s)-f(0),\quad s^2F-sf(0)-f'(0) ¦
-294 ¦ Shift theorems ¦ \mathcal L\{e^{at}f(t)\} = [?],\quad \mathcal L\{f(t-a)H(t-a)\}=\ ? ¦ F(s-a),\quad e^{-as}F(s) ¦
-295 ¦ More rules ¦ \mathcal L\{tf\} = [?],\ \mathcal L\{f/t\}=\ ?,\ \mathcal L\{f*g\}=\ ? ¦ -F'(s),\quad \int_s^\infty F(u)\,du,\quad FG ¦
-296 ¦ Initial and final value ¦ f(0^+) = [?],\quad f(\infty)=\ ? ¦ \lim_{s\to\infty}sF(s),\quad \lim_{s\to0}sF(s) ¦
+^291 ¦ Definition ¦ \mathcal L\{f\}(s) = [?] ¦ \int_0^\infty f(t)e^{-st}dt ¦
+^291 ¦ Constant ¦ \mathcal L\{1\} = [?] ¦ \dfrac1s ¦ e=1/s
+^291 ¦ Powers ¦ \mathcal L\{t^n\} = [?] ¦ \dfrac{n!}{s^{n+1}} ¦ e=n!/s^(n+1); v=n:i1:6
+^292 ¦ Exponential ¦ \mathcal L\{e^{at}\} = [?] ¦ \dfrac{1}{s-a} ¦ e=1/(s-a); v=s:3:5,a:0.5:2
+^292 ¦ Sine ¦ \mathcal L\{\sin\omega t\} = [?] ¦ \dfrac{\omega}{s^2+\omega^2} ¦ e=omega/(s^2+omega^2)
+^292 ¦ Cosine ¦ \mathcal L\{\cos\omega t\} = [?] ¦ \dfrac{s}{s^2+\omega^2} ¦ e=s/(s^2+omega^2)
+^293 ¦ Derivatives ¦ \mathcal L\{f'\} = [?],\quad \mathcal L\{f''\}=\ ? ¦ sF(s)-f(0),\quad s^2F-sf(0)-f'(0) ¦
+^294 ¦ Shift theorems ¦ \mathcal L\{e^{at}f(t)\} = [?],\quad \mathcal L\{f(t-a)H(t-a)\}=\ ? ¦ F(s-a),\quad e^{-as}F(s) ¦
+^295 ¦ More rules ¦ \mathcal L\{tf\} = [?],\ \mathcal L\{f/t\}=\ ?,\ \mathcal L\{f*g\}=\ ? ¦ -F'(s),\quad \int_s^\infty F(u)\,du,\quad FG ¦
+^296 ¦ Initial and final value ¦ f(0^+) = [?],\quad f(\infty)=\ ? ¦ \lim_{s\to\infty}sF(s),\quad \lim_{s\to0}sF(s) ¦
 # Series | 4.1 Finite Sums
 297 ¦ Sum of integers ¦ \displaystyle\sum_{k=1}^nk = [?] ¦ \dfrac{n(n+1)}{2} ¦ e=n(n+1)/2; v=n:i1:12
 297 ¦ Sum of squares ¦ \displaystyle\sum_{k=1}^nk^2 = [?] ¦ \dfrac{n(n+1)(2n+1)}{6} ¦ e=n(n+1)(2n+1)/6; v=n:i1:12
@@ -638,65 +640,65 @@
 307 ¦ Telescoping ¦ \displaystyle\sum_{k=1}^n\frac{1}{k(k+1)(k+2)} = [?] ¦ \dfrac14-\dfrac{1}{2(n+1)(n+2)} ¦ e=1/4-1/(2(n+1)(n+2)); v=n:i1:12
 308 ¦ Factorial sum ¦ \displaystyle\sum_{k=1}^nk\cdot k! = [?] ¦ (n+1)!-1 ¦ e=(n+1)!-1; v=n:i1:9
 309 ¦ Binet's formula ¦ F_n = [?] ¦ \dfrac{\varphi^n-\psi^n}{\sqrt5},\ \ \varphi,\psi=\dfrac{1\pm\sqrt5}{2} ¦ e=(((1+sqrt(5))/2)^n-((1-sqrt(5))/2)^n)/sqrt(5); v=n:i1:12
-309 ¦ Fibonacci sum ¦ \displaystyle\sum_{k=1}^nF_k = [?] ¦ F_{n+2}-1 ¦
-310 ¦ Summation by parts ¦ \displaystyle\sum_{k=m}^na_kb_k = [?] ¦ A_nb_n-A_{m-1}b_m-\sum_{k=m}^{n-1}A_k(b_{k+1}-b_k),\ \ A_k=\sum_{j\le k}a_j ¦
-311 ¦ Multinomial theorem ¦ (x_1+\cdots+x_m)^n = [?] ¦ \sum_{k_1+\cdots+k_m=n}\dfrac{n!}{k_1!\cdots k_m!}x_1^{k_1}\cdots x_m^{k_m} ¦
+~309 ¦ Fibonacci sum ¦ \displaystyle\sum_{k=1}^nF_k = [?] ¦ F_{n+2}-1 ¦
+~310 ¦ Summation by parts ¦ \displaystyle\sum_{k=m}^na_kb_k = [?] ¦ A_nb_n-A_{m-1}b_m-\sum_{k=m}^{n-1}A_k(b_{k+1}-b_k),\ \ A_k=\sum_{j\le k}a_j ¦
+~311 ¦ Multinomial theorem ¦ (x_1+\cdots+x_m)^n = [?] ¦ \sum_{k_1+\cdots+k_m=n}\dfrac{n!}{k_1!\cdots k_m!}x_1^{k_1}\cdots x_m^{k_m} ¦
 # Series | 4.2 Power Series
 312 ¦ Exponential, sine, cosine ¦ e^x,\ \sin x,\ \cos x \text{ as series} ¦ \sum\dfrac{x^n}{n!},\quad \sum\dfrac{(-1)^nx^{2n+1}}{(2n+1)!},\quad \sum\dfrac{(-1)^nx^{2n}}{(2n)!} ¦
 313 ¦ Logarithm ¦ \ln(1+x) = [?]\quad (-1<x\le1) ¦ x-\dfrac{x^2}{2}+\dfrac{x^3}{3}-\cdots=\sum_{n\ge1}\dfrac{(-1)^{n+1}x^n}{n} ¦
 314 ¦ Gregory series ¦ \arctan x = [?]\quad (|x|\le1) ¦ x-\dfrac{x^3}{3}+\dfrac{x^5}{5}-\cdots;\ \ \dfrac\pi4=1-\dfrac13+\dfrac15-\cdots ¦
 315 ¦ Binomial series ¦ (1+x)^\alpha = [?]\quad (|x|<1) ¦ \sum_{n\ge0}\binom\alpha nx^n,\quad \binom\alpha n=\dfrac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!} ¦
 316 ¦ Negative binomial ¦ \dfrac{1}{(1-x)^{k+1}} = [?] ¦ \sum_{n\ge0}\binom{n+k}{k}x^n;\quad \dfrac{1}{(1-x)^2}=\sum(n+1)x^n ¦
-317 ¦ Central binomial generating function ¦ \dfrac{1}{\sqrt{1-4x}} = [?] ¦ \sum_{n\ge0}\binom{2n}{n}x^n;\quad C(x)=\dfrac{1-\sqrt{1-4x}}{2x}=\sum\dfrac{1}{n+1}\binom{2n}nx^n ¦
-318 ¦ tan series ¦ \tan x = x+\dfrac{x^3}{3}+[?]\,x^5+\cdots ¦ \dfrac{2}{15}\quad(\text{then } \tfrac{17}{315}x^7) ¦ e=2/15
-318 ¦ sec series ¦ \sec x = 1+\dfrac{x^2}{2}+[?]\,x^4+\cdots ¦ \dfrac{5}{24} ¦ e=5/24
-319 ¦ arcsin series ¦ \arcsin x = x+\dfrac{x^3}{6}+[?]\,x^5+\cdots ¦ \dfrac{3}{40}\quad\left(\text{general term }\dfrac{\binom{2n}{n}}{4^n(2n+1)}x^{2n+1}\right) ¦ e=3/40
-320 ¦ Bernoulli numbers ¦ \dfrac{x}{e^x-1}=\sum B_n\dfrac{x^n}{n!}:\quad B_1 = [?] ¦ -\tfrac12 ¦ e=-1/2
-320 ¦ Bernoulli numbers ¦ B_2 = [?] ¦ \tfrac16 ¦ e=1/6
-320 ¦ Bernoulli numbers ¦ B_4 = [?] ¦ -\tfrac{1}{30} ¦ e=-1/30
-321 ¦ artanh series ¦ \operatorname{artanh}x = [?]\ \text{(series)} ¦ x+\dfrac{x^3}{3}+\dfrac{x^5}{5}+\cdots ¦
-322 ¦ Radius of convergence ¦ \dfrac1R = [?] ¦ \limsup_{n\to\infty}|a_n|^{1/n};\ R=\text{distance to nearest complex singularity} ¦
-323 ¦ Lagrange inversion ¦ w=z/\phi(w):\quad [z^n]\,w = [?] ¦ \dfrac1n[w^{n-1}]\,\phi(w)^n ¦
+^317 ¦ Central binomial generating function ¦ \dfrac{1}{\sqrt{1-4x}} = [?] ¦ \sum_{n\ge0}\binom{2n}{n}x^n;\quad C(x)=\dfrac{1-\sqrt{1-4x}}{2x}=\sum\dfrac{1}{n+1}\binom{2n}nx^n ¦
+^318 ¦ tan series ¦ \tan x = x+\dfrac{x^3}{3}+[?]\,x^5+\cdots ¦ \dfrac{2}{15}\quad(\text{then } \tfrac{17}{315}x^7) ¦ e=2/15
+^318 ¦ sec series ¦ \sec x = 1+\dfrac{x^2}{2}+[?]\,x^4+\cdots ¦ \dfrac{5}{24} ¦ e=5/24
+^319 ¦ arcsin series ¦ \arcsin x = x+\dfrac{x^3}{6}+[?]\,x^5+\cdots ¦ \dfrac{3}{40}\quad\left(\text{general term }\dfrac{\binom{2n}{n}}{4^n(2n+1)}x^{2n+1}\right) ¦ e=3/40
+^320 ¦ Bernoulli numbers ¦ \dfrac{x}{e^x-1}=\sum B_n\dfrac{x^n}{n!}:\quad B_1 = [?] ¦ -\tfrac12 ¦ e=-1/2
+^320 ¦ Bernoulli numbers ¦ B_2 = [?] ¦ \tfrac16 ¦ e=1/6
+^320 ¦ Bernoulli numbers ¦ B_4 = [?] ¦ -\tfrac{1}{30} ¦ e=-1/30
+^321 ¦ artanh series ¦ \operatorname{artanh}x = [?]\ \text{(series)} ¦ x+\dfrac{x^3}{3}+\dfrac{x^5}{5}+\cdots ¦
+^322 ¦ Radius of convergence ¦ \dfrac1R = [?] ¦ \limsup_{n\to\infty}|a_n|^{1/n};\ R=\text{distance to nearest complex singularity} ¦
+^323 ¦ Lagrange inversion ¦ w=z/\phi(w):\quad [z^n]\,w = [?] ¦ \dfrac1n[w^{n-1}]\,\phi(w)^n ¦
 # Series | 4.3 Famous Sums
 324 ¦ Basel problem ¦ \displaystyle\sum_{n\ge1}\frac{1}{n^2} = [?] ¦ \dfrac{\pi^2}{6} ¦ e=pi^2/6; ban=zeta
-325 ¦ ζ(4) ¦ \zeta(4) = [?] ¦ \dfrac{\pi^4}{90} ¦ e=pi^4/90; ban=zeta
-325 ¦ ζ(2n) ¦ \zeta(2n) = [?] ¦ \dfrac{(-1)^{n+1}B_{2n}(2\pi)^{2n}}{2(2n)!} ¦
+^325 ¦ ζ(4) ¦ \zeta(4) = [?] ¦ \dfrac{\pi^4}{90} ¦ e=pi^4/90; ban=zeta
+^325 ¦ ζ(2n) ¦ \zeta(2n) = [?] ¦ \dfrac{(-1)^{n+1}B_{2n}(2\pi)^{2n}}{2(2n)!} ¦
 326 ¦ Odd squares ¦ \displaystyle\sum_{n\ge0}\frac{1}{(2n+1)^2} = [?] ¦ \dfrac{\pi^2}{8} ¦ e=pi^2/8; ban=zeta
 326 ¦ Alternating squares ¦ \displaystyle\sum_{n\ge1}\frac{(-1)^{n+1}}{n^2} = [?] ¦ \dfrac{\pi^2}{12} ¦ e=pi^2/12; ban=zeta
 327 ¦ Alternating harmonic ¦ \displaystyle\sum_{n\ge1}\frac{(-1)^{n+1}}{n} = [?] ¦ \ln2 ¦ e=ln(2)
 327 ¦ Leibniz ¦ \displaystyle\sum_{n\ge0}\frac{(-1)^n}{2n+1} = [?] ¦ \dfrac{\pi}{4} ¦ e=pi/4
 328 ¦ Euler–Mascheroni ¦ \gamma = [?] ¦ \lim_{n\to\infty}(H_n-\ln n)\approx0.5772;\quad H_n\approx\ln n+\gamma+\dfrac{1}{2n}-\dfrac{1}{12n^2} ¦
-329 ¦ Euler product ¦ \zeta(s)=\displaystyle\sum_{n\ge1}n^{-s} = [?] ¦ \prod_{p\ \text{prime}}\dfrac{1}{1-p^{-s}} ¦
+^329 ¦ Euler product ¦ \zeta(s)=\displaystyle\sum_{n\ge1}n^{-s} = [?] ¦ \prod_{p\ \text{prime}}\dfrac{1}{1-p^{-s}} ¦
 330 ¦ Wallis product ¦ \dfrac{\pi}{2} = [?] ¦ \prod_{n\ge1}\dfrac{4n^2}{4n^2-1}=\dfrac21\cdot\dfrac23\cdot\dfrac43\cdot\dfrac45\cdots ¦
-331 ¦ Sine product ¦ \sin\pi x = [?] ¦ \pi x\prod_{n\ge1}\left(1-\dfrac{x^2}{n^2}\right) ¦
-332 ¦ Partial fractions of cot ¦ \pi\cot\pi x = [?] ¦ \dfrac1x+\sum_{n\ge1}\dfrac{2x}{x^2-n^2} ¦
-333 ¦ Sum over n² + a² ¦ \displaystyle\sum_{n\ge1}\frac{1}{n^2+a^2} = [?] ¦ \dfrac{\pi a\coth\pi a-1}{2a^2} ¦ e=(pi a coth(pi a)-1)/(2a^2)
+^331 ¦ Sine product ¦ \sin\pi x = [?] ¦ \pi x\prod_{n\ge1}\left(1-\dfrac{x^2}{n^2}\right) ¦
+^332 ¦ Partial fractions of cot ¦ \pi\cot\pi x = [?] ¦ \dfrac1x+\sum_{n\ge1}\dfrac{2x}{x^2-n^2} ¦
+^333 ¦ Sum over n² + a² ¦ \displaystyle\sum_{n\ge1}\frac{1}{n^2+a^2} = [?] ¦ \dfrac{\pi a\coth\pi a-1}{2a^2} ¦ e=(pi a coth(pi a)-1)/(2a^2)
 334 ¦ Exponential sums ¦ \displaystyle\sum_{n\ge0}\frac{1}{n!} = [?] ¦ e ¦ e=e
 334 ¦ Exponential sums ¦ \displaystyle\sum_{n\ge1}\frac{n}{n!} = [?] ¦ e ¦ e=e
 334 ¦ Exponential sums ¦ \displaystyle\sum_{n\ge1}\frac{n^2}{n!} = [?] ¦ 2e ¦ e=2e
-335 ¦ Harmonic Euler sum ¦ \displaystyle\sum_{n\ge1}\frac{H_n}{n^2} = [?] ¦ 2\zeta(3) ¦ e=2zeta(3)
-335 ¦ Alternating odd cubes ¦ \displaystyle\sum_{n\ge0}\frac{(-1)^n}{(2n+1)^3} = [?] ¦ \dfrac{\pi^3}{32} ¦ e=pi^3/32
-336 ¦ Divergent series ¦ \sum\dfrac1n\ \text{and}\ \sum_p\dfrac1p ¦ \text{Both diverge; the prime sum grows like } \ln\ln n ¦
-337 ¦ Regularised values ¦ \zeta(0) = [?] ¦ -\tfrac12 ¦ e=-1/2; ban=zeta
-337 ¦ Regularised values ¦ \zeta(-1) = [?] ¦ -\tfrac{1}{12} ¦ e=-1/12; ban=zeta
-338 ¦ Ramanujan ¦ \dfrac1\pi = [?] ¦ \dfrac{2\sqrt2}{9801}\sum_{k\ge0}\dfrac{(4k)!\,(1103+26390k)}{(k!)^4\,396^{4k}} ¦
-339 ¦ Reciprocal central binomials ¦ \displaystyle\sum_{n\ge1}\frac{1}{\binom{2n}{n}} = [?] ¦ \dfrac13+\dfrac{2\pi\sqrt3}{27} ¦ e=1/3+2pi sqrt(3)/27
-# Series | 4.4 Fourier
-340 ¦ Fourier series ¦ f\sim\dfrac{a_0}{2}+\sum(a_n\cos nx+b_n\sin nx):\quad a_n = [?],\ b_n=\ ? ¦ \dfrac1\pi\int_{-\pi}^{\pi}f\cos nx\,dx,\quad \dfrac1\pi\int_{-\pi}^{\pi}f\sin nx\,dx ¦
-341 ¦ Parseval for Fourier series ¦ \dfrac1\pi\displaystyle\int_{-\pi}^{\pi}|f|^2dx = [?] ¦ \dfrac{a_0^2}{2}+\sum(a_n^2+b_n^2) ¦
-342 ¦ Square wave ¦ \operatorname{sgn}x \text{ on } (-\pi,\pi) = [?] ¦ \dfrac4\pi\left(\sin x+\dfrac{\sin3x}{3}+\dfrac{\sin5x}{5}+\cdots\right) ¦
-343 ¦ Sawtooth ¦ x = [?]\ \text{on } (-\pi,\pi) ¦ 2\sum_{n\ge1}\dfrac{(-1)^{n+1}}{n}\sin nx ¦
-344 ¦ x² ¦ x^2 = [?]\ \text{on } [-\pi,\pi] ¦ \dfrac{\pi^2}{3}+4\sum_{n\ge1}\dfrac{(-1)^n}{n^2}\cos nx ¦
-345 ¦ Rectified sine ¦ |\sin x| = [?] ¦ \dfrac2\pi-\dfrac4\pi\sum_{n\ge1}\dfrac{\cos2nx}{4n^2-1} ¦
-346 ¦ Log sine series ¦ -\ln\left|2\sin\tfrac x2\right| = [?] ¦ \sum_{n\ge1}\dfrac{\cos nx}{n} ¦
-347 ¦ Jacobi theta ¦ \displaystyle\sum_{n\in\mathbb Z}e^{-\pi n^2t} = [?] ¦ \dfrac{1}{\sqrt t}\sum_{n\in\mathbb Z}e^{-\pi n^2/t} ¦
-# Series | 4.5 Asymptotics
-348 ¦ Euler–Maclaurin ¦ \displaystyle\sum_{k=a}^bf(k) = [?] ¦ \int_a^bf\,dx+\dfrac{f(a)+f(b)}{2}+\sum_{k\ge1}\dfrac{B_{2k}}{(2k)!}\left(f^{(2k-1)}(b)-f^{(2k-1)}(a)\right)+\text{remainder} ¦
-349 ¦ Stirling's series ¦ \ln\Gamma(z) \sim [?] ¦ \left(z-\tfrac12\right)\ln z-z+\tfrac12\ln2\pi+\dfrac{1}{12z}-\dfrac{1}{360z^3}+\cdots ¦
-350 ¦ Central binomial ¦ \dbinom{2n}{n} \sim [?] ¦ \dfrac{4^n}{\sqrt{\pi n}} ¦
+^335 ¦ Harmonic Euler sum ¦ \displaystyle\sum_{n\ge1}\frac{H_n}{n^2} = [?] ¦ 2\zeta(3) ¦ e=2zeta(3)
+^335 ¦ Alternating odd cubes ¦ \displaystyle\sum_{n\ge0}\frac{(-1)^n}{(2n+1)^3} = [?] ¦ \dfrac{\pi^3}{32} ¦ e=pi^3/32
+^336 ¦ Divergent series ¦ \sum\dfrac1n\ \text{and}\ \sum_p\dfrac1p ¦ \text{Both diverge; the prime sum grows like } \ln\ln n ¦
+^337 ¦ Regularised values ¦ \zeta(0) = [?] ¦ -\tfrac12 ¦ e=-1/2; ban=zeta
+^337 ¦ Regularised values ¦ \zeta(-1) = [?] ¦ -\tfrac{1}{12} ¦ e=-1/12; ban=zeta
+^338 ¦ Ramanujan ¦ \dfrac1\pi = [?] ¦ \dfrac{2\sqrt2}{9801}\sum_{k\ge0}\dfrac{(4k)!\,(1103+26390k)}{(k!)^4\,396^{4k}} ¦
+^339 ¦ Reciprocal central binomials ¦ \displaystyle\sum_{n\ge1}\frac{1}{\binom{2n}{n}} = [?] ¦ \dfrac13+\dfrac{2\pi\sqrt3}{27} ¦ e=1/3+2pi sqrt(3)/27
 351 ¦ Exponential limit ¦ \displaystyle\lim_{n\to\infty}\left(1+\frac xn\right)^n = [?] ¦ e^x ¦ e=e^x; v=x:-2:2
-351 ¦ Root of factorial ¦ \displaystyle\lim_{n\to\infty}\frac{\sqrt[n]{n!}}{n} = [?] ¦ \dfrac1e ¦ e=1/e
-352 ¦ Prime number theorem ¦ \pi(x) \sim [?] ¦ \dfrac{x}{\ln x}\sim\operatorname{Li}(x)=\int_2^x\dfrac{dt}{\ln t} ¦
+# Series | 4.4 Fourier
+^340 ¦ Fourier series ¦ f\sim\dfrac{a_0}{2}+\sum(a_n\cos nx+b_n\sin nx):\quad a_n = [?],\ b_n=\ ? ¦ \dfrac1\pi\int_{-\pi}^{\pi}f\cos nx\,dx,\quad \dfrac1\pi\int_{-\pi}^{\pi}f\sin nx\,dx ¦
+^341 ¦ Parseval for Fourier series ¦ \dfrac1\pi\displaystyle\int_{-\pi}^{\pi}|f|^2dx = [?] ¦ \dfrac{a_0^2}{2}+\sum(a_n^2+b_n^2) ¦
+^342 ¦ Square wave ¦ \operatorname{sgn}x \text{ on } (-\pi,\pi) = [?] ¦ \dfrac4\pi\left(\sin x+\dfrac{\sin3x}{3}+\dfrac{\sin5x}{5}+\cdots\right) ¦
+^343 ¦ Sawtooth ¦ x = [?]\ \text{on } (-\pi,\pi) ¦ 2\sum_{n\ge1}\dfrac{(-1)^{n+1}}{n}\sin nx ¦
+^344 ¦ x² ¦ x^2 = [?]\ \text{on } [-\pi,\pi] ¦ \dfrac{\pi^2}{3}+4\sum_{n\ge1}\dfrac{(-1)^n}{n^2}\cos nx ¦
+^345 ¦ Rectified sine ¦ |\sin x| = [?] ¦ \dfrac2\pi-\dfrac4\pi\sum_{n\ge1}\dfrac{\cos2nx}{4n^2-1} ¦
+^346 ¦ Log sine series ¦ -\ln\left|2\sin\tfrac x2\right| = [?] ¦ \sum_{n\ge1}\dfrac{\cos nx}{n} ¦
+^347 ¦ Jacobi theta ¦ \displaystyle\sum_{n\in\mathbb Z}e^{-\pi n^2t} = [?] ¦ \dfrac{1}{\sqrt t}\sum_{n\in\mathbb Z}e^{-\pi n^2/t} ¦
+# Series | 4.5 Asymptotics
+^348 ¦ Euler–Maclaurin ¦ \displaystyle\sum_{k=a}^bf(k) = [?] ¦ \int_a^bf\,dx+\dfrac{f(a)+f(b)}{2}+\sum_{k\ge1}\dfrac{B_{2k}}{(2k)!}\left(f^{(2k-1)}(b)-f^{(2k-1)}(a)\right)+\text{remainder} ¦
+^349 ¦ Stirling's series ¦ \ln\Gamma(z) \sim [?] ¦ \left(z-\tfrac12\right)\ln z-z+\tfrac12\ln2\pi+\dfrac{1}{12z}-\dfrac{1}{360z^3}+\cdots ¦
+^350 ¦ Central binomial ¦ \dbinom{2n}{n} \sim [?] ¦ \dfrac{4^n}{\sqrt{\pi n}} ¦
+^351 ¦ Root of factorial ¦ \displaystyle\lim_{n\to\infty}\frac{\sqrt[n]{n!}}{n} = [?] ¦ \dfrac1e ¦ e=1/e
+^352 ¦ Prime number theorem ¦ \pi(x) \sim [?] ¦ \dfrac{x}{\ln x}\sim\operatorname{Li}(x)=\int_2^x\dfrac{dt}{\ln t} ¦
 
 </script>
 
@@ -1104,9 +1106,12 @@ function loadCards() {
       [section, sub] = line.slice(1).split("|").map(s => s.trim());
       continue;
     }
-    const [num, title, q, a, chk = ""] = line.split("¦").map(s => s.trim());
-    const card = { num: +num, title, q, a, section, sub };
+    const hidden = line.startsWith("~");            // "~" = left out of the trainer (kept so ids stay stable)
+    const uni = line.startsWith("^");               // "^" = university-level, shown when the switch is on
+    const [num, title, q, a, chk = ""] = line.replace(/^[~^]/, "").split("¦").map(s => s.trim());
     seen[num] = (seen[num] || 0) + 1;
+    if (hidden) continue;
+    const card = { num: +num, title, q, a, section, sub, uni };
     card.id = `${num}.${seen[num]}`;
     if (chk) {
       const parts = chk.split(";").map(s => s.trim()).filter(Boolean);
@@ -1247,7 +1252,7 @@ const Game = {
   cards: [], pool: [], current: null, recent: [],
   state: "asking",           // asking | answered
   session: { right: 0, total: 0, streak: 0 },
-  filters: { sections: new Set(), sub: "all", autoOnly: false, mode: "practice" },
+  filters: { sections: new Set(), sub: "all", autoOnly: false, uni: false, mode: "practice" },
   sprint: { end: 0, timer: null, score: 0 },
 
   init() {
@@ -1257,6 +1262,7 @@ const Game = {
     const saved = Store.data.filters;
     this.filters.sections = new Set(saved?.sections?.length ? saved.sections : sections);
     this.filters.autoOnly = !!saved?.autoOnly;
+    this.filters.uni = !!saved?.uni;
     this.filters.sub = saved?.sub || "all";
 
     const chips = $("sec-chips");
@@ -1275,6 +1281,8 @@ const Game = {
     }
     $("auto-only").checked = this.filters.autoOnly;
     $("auto-only").onchange = e => { this.filters.autoOnly = e.target.checked; this.applyFilters(true); };
+    $("uni").checked = this.filters.uni;
+    $("uni").onchange = e => { this.filters.uni = e.target.checked; this.applyFilters(true); };
     $("sub-select").onchange = e => { this.filters.sub = e.target.value; this.applyFilters(true); };
     $("mode-select").onchange = e => this.setMode(e.target.value);
     $("reset-progress").onclick = () => {
@@ -1288,7 +1296,7 @@ const Game = {
   },
 
   applyFilters(newCard) {
-    const subs = [...new Set(this.cards.filter(c => this.filters.sections.has(c.section)).map(c => c.sub))];
+    const subs = [...new Set(this.cards.filter(c => this.filters.sections.has(c.section) && (this.filters.uni || !c.uni)).map(c => c.sub))];
     const sel = $("sub-select");
     sel.innerHTML = `<option value="all">All subsections</option>` +
       subs.map(s => `<option value="${s}">${s}</option>`).join("");
@@ -1298,9 +1306,10 @@ const Game = {
     const sprint = this.filters.mode === "sprint";
     this.pool = this.cards.filter(c =>
       this.filters.sections.has(c.section) &&
+      (this.filters.uni || !c.uni) &&
       (this.filters.sub === "all" || c.sub === this.filters.sub) &&
       (!(this.filters.autoOnly || sprint) || c.check));
-    Store.data.filters = { sections: [...this.filters.sections], sub: this.filters.sub, autoOnly: this.filters.autoOnly };
+    Store.data.filters = { sections: [...this.filters.sections], sub: this.filters.sub, autoOnly: this.filters.autoOnly, uni: this.filters.uni };
     Store.save();
     if (newCard) this.nextCard();
     this.renderStats();
@@ -1351,7 +1360,7 @@ const Game = {
     const dots = [0, 1, 2].map(i => `<i class="${b > i ? "on" : ""}"></i>`).join("");
     box.innerHTML = `
       <div class="qhead"><span>${c.section} · ${c.sub}</span><span class="qnum">#${c.num}</span></div>
-      <div class="qtitle"><span>${c.title || ""}</span><span class="boxdots" title="Memory strength">${c.check ? "" : "self-marked · "}${dots}</span></div>
+      <div class="qtitle"><span>${c.title || ""}${c.uni ? ` <span class="unitag">University</span>` : ""}</span><span class="boxdots" title="Memory strength">${c.check ? "" : "self-marked · "}${dots}</span></div>
       <div class="prompt">${K(promptTex(c.q), true)}</div>
       <div class="answer-area">
         <div class="mathfield">
